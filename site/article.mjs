@@ -16,7 +16,7 @@
 // Inline text supports **bold** and [label](/href). Everything else is escaped.
 
 import { SITE, BRAND, FOUNDER } from "./facts.mjs";
-import { header, footer, COHORT_BANNER, HEAD_ASSETS, BASE_CSS, SITE_SCRIPT } from "./chrome.mjs";
+import { header, footer, HEAD_ASSETS, BASE_CSS, SITE_SCRIPT } from "./chrome.mjs";
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -227,7 +227,6 @@ ${HEAD_ASSETS}
 
 <body class="bg-white text-graphite antialiased">
 
-${COHORT_BANNER}
 
 ${header({ active: "/guides" })}
 
@@ -266,10 +265,10 @@ ${sources}
   <div class="max-w-3xl mx-auto px-5 md:px-8 py-20 md:py-24">
     <p class="eyebrow text-[#9a9a9a] mb-5">Free, about five minutes</p>
     <h2 id="cta-heading" class="font-display font-extrabold display-tight text-white text-4xl md:text-5xl">Find out what level of support you actually need.</h2>
-    <p class="mt-6 text-[1.05rem] leading-[1.7] text-[#cfcfcf] max-w-xl">The Restart Assessment scores your consistency, strength confidence, nutrition, recovery, schedule, and accountability, then shows your likely training level and support tier.</p>
+    <p class="mt-6 text-[1.05rem] leading-[1.7] text-[#cfcfcf] max-w-xl">The Restart Assessment scores your consistency, strength confidence, nutrition, recovery, schedule, and accountability, then shows your likely training level and which plan fits you best.</p>
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
       <a href="/restart-assessment" class="btn btn-invert">Take the Free Restart Assessment</a>
-      <a href="/tiers" class="btn g-btn-ghost">Compare Body Rebuild Tiers</a>
+      <a href="/plans" class="btn g-btn-ghost">See Plans &amp; Pricing</a>
     </div>
   </div>
 </section>

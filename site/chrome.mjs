@@ -5,28 +5,27 @@
 import { BRAND, SOCIALS } from "./facts.mjs";
 
 export const NAV = [
-  { href: "/body-rebuild", label: "Body Rebuild" },
-  { href: "/tiers", label: "Compare Tiers" },
+  { href: "/plans", label: "Plans & Pricing" },
   { href: "/founder", label: "Founder Story" },
+  { href: "/restart-assessment", label: "Free Assessment" },
   { href: "/faq", label: "FAQ" },
-  { href: "/apply", label: "Apply" },
   { href: "/guides", label: "Guides" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const FOOTER_NAV = [
-  { href: "/body-rebuild", label: "Body Rebuild" },
-  { href: "/tiers", label: "Compare Tiers" },
+  { href: "/plans", label: "Plans & Pricing" },
   { href: "/founder", label: "Founder Story" },
   { href: "/restart-assessment", label: "Restart Assessment" },
-  { href: "/apply", label: "Apply" },
   { href: "/faq", label: "FAQ" },
   { href: "/guides", label: "Guides" },
   { href: "/contact", label: "Contact" },
   { href: "/policies", label: "Policies" },
 ];
 
-// The assessment landing page sends its own CTA straight into the tool.
-export const CTA_DEFAULT = { href: "/restart-assessment", label: "Take the Free Restart Assessment" };
+// Every page sells from /plans. The assessment landing page sends its own CTA
+// straight into the tool.
+export const CTA_DEFAULT = { href: "/plans#offers", label: "Choose My Plan" };
 export const CTA_START = { href: "/assessment-start", label: "Start My Free Assessment" };
 
 const current = (href, active) => (href === active ? ' aria-current="page"' : "");
@@ -113,13 +112,6 @@ ${links}
 </footer>`;
 }
 
-export const COHORT_BANNER = `<!-- ============ COHORT BANNER ============ -->
-<div class="bg-black text-white text-center px-4 py-2.5">
-  <p class="text-[0.78rem] font-medium tracking-wide" data-cohort="banner">
-    Applications are open for the next Body Rebuild Coaching cohort. Limited to 10 participants.
-  </p>
-</div>`;
-
 // <head> assets shared by generated pages. Tokens match the hand-written pages
 // exactly (BNL Plus Brand System: monochrome, Archivo display, Inter body).
 export const HEAD_ASSETS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -187,5 +179,5 @@ export const SITE_SCRIPT = `<script>
     document.getElementById("icon-close").classList.toggle("hidden", !open);
   });
 </script>
-<script defer src="/assets/cohort.js"></script>
+<script defer src="/assets/track.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>`;

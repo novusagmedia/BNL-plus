@@ -1,5 +1,5 @@
-import { TIERS, PROGRAM, usd, word } from "../facts.mjs";
-import { R_TIERS, R_ASSESSMENT, G_RESTART } from "../related.mjs";
+import { OFFERS, usd } from "../facts.mjs";
+import { R_PLANS, R_ASSESSMENT, G_RESTART } from "../related.mjs";
 
 // Target terms (Semrush US, 2026-09-22): how much does a personal trainer cost
 // 3,600/KD 17 · how much is a personal trainer 3,600/KD 24 · personal trainer
@@ -56,12 +56,12 @@ export default {
     ["p", "The trade-off runs both ways. An in-person trainer can watch every rep and correct it on the spot. Online coaching can't do that live, but the structure keeps going between workouts, and you train on your own schedule, at home or in a gym."],
     ["p", "If you have never lifted and want someone beside you while you learn the movements, in-person sessions are worth paying for. If you know roughly what to do but keep stopping, the missing piece may be structure and accountability rather than supervision."],
     ["callout", {
-      title: "What Body Rebuild costs",
-      body: [`Body Rebuild is a ${PROGRAM.weeks}-week online program with three levels of support. Each level is ${word(TIERS[0].payments)} monthly payments.`],
-      list: TIERS.map((t) => `**${t.short}: ${usd(t.monthly)} a month** (${usd(t.total)} total). ${t.summary}`),
-      link: { href: "/tiers", label: "Compare the tiers in detail" },
+      title: "What BNL Plus costs",
+      body: ["BNL Plus has three options, all built for you and delivered in the Everfit app within 7 days."],
+      list: OFFERS.map((o) => `**${o.name}: ${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}.** ${o.bestFor}`),
+      link: { href: "/plans", label: "Compare the plans in detail" },
     }],
-    ["p", "You apply first. Nobody can buy a tier until their application has been reviewed and approved."],
+    ["p", "There is no application. You choose a plan, check out, fill out a short intake, and your plan is ready within 7 days."],
 
     ["h2", "How to decide what to spend"],
     ["list", [
@@ -70,13 +70,13 @@ export default {
       "**Ask what happens between sessions.** Most of your week happens without the trainer. Find out whether you get a program, check-ins, or nothing until the next appointment.",
       "**Be careful with promises.** A trainer who guarantees a specific number of pounds is selling certainty nobody can give you.",
     ]],
-    ["note", "Market prices come from Thumbtack's 2025 personal trainer cost guide and Crunch Fitness (June 2026). Rates in your area may differ. The four- and sixteen-week figures are our arithmetic at the $55 average. Body Rebuild prices are current as of September 2026."],
+    ["note", "Market prices come from Thumbtack's 2025 personal trainer cost guide and Crunch Fitness (June 2026). Rates in your area may differ. The four- and sixteen-week figures are our arithmetic at the $55 average. BNL Plus prices are current as of December 2026."],
 
     ["faq", [
       ["How much does a personal trainer cost per session?", "Most in-person sessions cost $40 to $100, and the national average is about $55 an hour. Experienced trainers, big cities, and private studios sit at the top of that range."],
       ["How much does a personal trainer cost per month?", `Commonly $300 to $1,000 or more, depending on how many sessions you book. At the $${AVG} average, three sessions a week comes to about ${perWeeks(3, 4)} every four weeks.`],
       ["Is online personal training cheaper than in-person training?", "It often costs less per month, because you aren't paying for a trainer's hours. It is a different service, though: you get a program and remote feedback instead of live supervision. Which one is better value depends on what you need help with."],
-      ["How much does Body Rebuild cost?", `${TIERS.map((t) => `${t.short} is ${usd(t.monthly)} a month`).join(", ").replace(/, ([^,]*)$/, ", and $1")}, each for ${word(TIERS[0].payments)} months. You apply first, and payment starts only after approval.`],
+      ["How much does BNL Plus cost?", `${OFFERS.map((o) => `${o.name} is ${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}`).join(", ").replace(/, ([^,]*)$/, ", and $1")}. There is no application; you choose a plan and check out.`],
     ]],
   ],
 
@@ -99,5 +99,5 @@ export default {
   // Figures computed on this page from the sourced $55 average.
   derivedFigures: [1, 2, 3].flatMap((n) => [AVG * n * 4, AVG * n * 16]),
 
-  related: [R_TIERS, R_ASSESSMENT, G_RESTART],
+  related: [R_PLANS, R_ASSESSMENT, G_RESTART],
 };

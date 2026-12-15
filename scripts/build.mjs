@@ -13,6 +13,8 @@ import { SITE } from "../site/facts.mjs";
 import { header, footer, CTA_START } from "../site/chrome.mjs";
 import { article, faqSchemaFromHtml } from "../site/article.mjs";
 import { guidesHub } from "../site/hub.mjs";
+import { BLOCKS } from "../site/offers.mjs";
+import { trackJs } from "../site/track.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (p) => path.relative(root, p);
@@ -47,19 +49,33 @@ for (const f of fs.readdirSync(path.join(root, "guides"))) {
 
 // ---- Shared chrome on hand-written pages -------------------------------------------
 
-// Full-layout pages. The four funnel utility pages (404, assessment-start,
-// seven-day-plan, payment) use a deliberately stripped header and are left alone.
+// Full-layout pages. The funnel utility pages (404, assessment-start,
+// seven-day-plan, welcome) and the /start landing page use a deliberately
+// stripped header and are left alone.
 const CHROME_PAGES = {
   "index.html": { active: "/" },
-  "body-rebuild.html": { active: "/body-rebuild" },
-  "tiers.html": { active: "/tiers" },
+  "plans.html": { active: "/plans" },
   "founder.html": { active: "/founder" },
   "restart-assessment.html": { active: "/restart-assessment", cta: CTA_START },
-  "apply.html": { active: "/apply" },
   "faq.html": { active: "/faq" },
   "contact.html": { active: "/contact" },
   "policies.html": { active: "/policies" },
 };
+
+// ---- Offer blocks (cards, comparison, guarantee) -------------------------------------
+
+// Every page that sells carries the same generated blocks, so a price or
+// bullet changes in site/facts.mjs and nowhere else.
+for (const file of ["index.html", "plans.html", "start.html", "welcome.html"]) {
+  let html = fs.readFileSync(path.join(root, file), "utf8");
+  for (const [name, render] of Object.entries(BLOCKS)) {
+    const re = new RegExp(`<!-- ============ ${name} ============ -->[\\s\\S]*?<!-- ============ /${name} ============ -->`, "g");
+    html = html.replace(re, () => render());
+  }
+  write(file, syncFaqSchema(file, html));
+}
+
+write("assets/track.js", trackJs());
 
 const HEADER_RE = /<!-- ============ HEADER ============ -->[\s\S]*?<\/header>/;
 const FOOTER_RE = /<!-- ============ FOOTER ============ -->[\s\S]*?<\/footer>/;
@@ -98,11 +114,10 @@ const lastmod = (file) => {
 
 const SITEMAP = [
   ["/", "index.html", "weekly", "1.0"],
-  ["/body-rebuild", "body-rebuild.html", "monthly", "0.9"],
-  ["/tiers", "tiers.html", "monthly", "0.9"],
-  ["/restart-assessment", "restart-assessment.html", "monthly", "0.9"],
+  ["/plans", "plans.html", "monthly", "0.9"],
+  ["/start", "start.html", "monthly", "0.8"],
+  ["/restart-assessment", "restart-assessment.html", "monthly", "0.8"],
   ["/founder", "founder.html", "monthly", "0.7"],
-  ["/apply", "apply.html", "monthly", "0.8"],
   ["/faq", "faq.html", "monthly", "0.7"],
   ["/guides", "guides.html", "weekly", "0.7"],
   ...guides.map((g) => [`/guides/${g.slug}`, `guides/${g.slug}.html`, "monthly", "0.6", g.updated ?? g.published]),
@@ -138,5 +153,15 @@ const section = `${START}
 ${guides.map((g) => `- [${g.h1}](${SITE}/guides/${g.slug}): ${g.lead}`).join("\n")}
 ${END}`;
 write("llms.txt", llms.replace(new RegExp(`${START}[\\s\\S]*?${END}`), section));
+
+// ---- Compiled CSS for the landing pages ------------------------------------------
+// /start and /welcome load a small precompiled stylesheet instead of the Tailwind
+// CDN script, so phones on Instagram traffic get a fast first paint.
+try {
+  execFileSync("npx", ["tailwindcss", "-c", "tailwind.landing.config.cjs", "-i", "site/landing.css", "-o", "assets/landing.css", "--minify"], { cwd: root, stdio: "pipe" });
+  written.push("assets/landing.css (compiled)");
+} catch (e) {
+  throw new Error("Could not compile assets/landing.css. Run `npm install` first.\n" + e.stderr);
+}
 
 console.log(written.length ? `Updated:\n  ${written.join("\n  ")}` : "Nothing changed.");

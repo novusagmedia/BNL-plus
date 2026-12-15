@@ -115,8 +115,8 @@ test("every stored row carries its version stamps (§24.3)", async () => {
 
   const stored = await deps.repository.findById(body.submissionId);
   assert.equal(stored.assessmentVersion, "restart-assessment-v1");
-  assert.equal(stored.scoringVersion, "restart-scoring-v1");
-  assert.equal(stored.resultContentVersion, "restart-result-v1");
+  assert.equal(stored.scoringVersion, "restart-scoring-v2");
+  assert.equal(stored.resultContentVersion, "restart-result-v2");
   assert.equal(stored.resultTokenVersion, "v1");
 });
 

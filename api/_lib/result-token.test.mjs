@@ -46,8 +46,10 @@ test("TOKEN-001: an altered signature is rejected", () => {
   const token = createResultToken(SUBMISSION_ID);
   const [payload, signature] = token.split(".");
 
-  // Flip one character of the signature.
-  const tampered = signature.slice(0, -1) + (signature.endsWith("A") ? "B" : "A");
+  // Flip the first character of the signature. (Flipping the last one can land
+  // on base64url padding bits that decode to the same bytes, which made this
+  // test fail at random.)
+  const tampered = (signature.startsWith("A") ? "B" : "A") + signature.slice(1);
   const result = verifyResultToken(`${payload}.${tampered}`);
 
   assert.equal(result.ok, false);

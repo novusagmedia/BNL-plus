@@ -70,20 +70,20 @@ export const CONSTRAINT_COPY = {
 };
 
 export const TIER_COPY = {
-  Essentials: {
-    name: "Body Rebuild Essentials",
-    sugg: "Your answers suggest that you can execute independently when the correct plan is in front of you.",
-    desc: "Essentials gives you the 16-week program, progression rules, nutrition foundations, and self-directed tools without coaching calls or individual adjustments.",
-  },
   Coaching: {
-    name: "Body Rebuild Coaching",
-    sugg: "Your answers suggest that a plan alone may not be enough. Weekly feedback and accountability are likely to improve your follow-through.",
-    desc: "Coaching adds personalized starting targets, weekly written review, one form video per week, group accountability, and data-based adjustments.",
+    name: "BNL 1:1 Coaching",
+    sugg: "Your answers suggest that a plan alone may not be enough. Check-ins, follow-ups, and adjustments are likely to improve your follow-through.",
+    desc: "1:1 Coaching includes a custom workout plan, meal recommendations, one or two 1:1 sessions with Elijah a month, follow-ups, and adjustments as you progress.",
   },
-  Private: {
-    name: "Body Rebuild Private",
-    sugg: "Your answers suggest that you are more likely to succeed with private accountability, faster feedback, and more individualized problem-solving.",
-    desc: "Private adds weekly 1:1 coaching, same-business-day support, deeper training and nutrition adjustments, up to two form videos per week, and one monthly live training session.",
+  "Training Blueprint": {
+    name: "Custom Training Blueprint",
+    sugg: "Your answers suggest that you can follow through on your own when the right plan is in front of you.",
+    desc: "The Custom Training Blueprint is a workout plan built for your goal, level, schedule, and equipment. You follow it on your own, with no check-ins.",
+  },
+  "Nutrition Blueprint": {
+    name: "Custom Nutrition Blueprint",
+    sugg: "Your answers suggest that you can follow through on your own, and that nutrition is where a plan will help most.",
+    desc: "The Custom Nutrition Blueprint is a meal plan built for your calories, macros, food preferences, and schedule. You follow it on your own, with no check-ins.",
   },
 };
 
@@ -99,8 +99,8 @@ export const CAT_DISPLAY = {
 
 /** §3 — shown whenever the visitor flagged a pain or health concern. */
 export const CAUTION_COPY =
-  "You selected a pain or health concern as your biggest obstacle. BNL Plus may modify exercises within fitness-coaching scope, but it does not diagnose injuries or provide rehabilitation. Medical clearance may be required before participation.";
+  "You selected a pain or health concern as your biggest obstacle. BNL Plus may modify exercises within fitness-coaching scope, but it does not diagnose injuries or provide rehabilitation. Medical clearance may be required before Elijah builds your plan.";
 
 /** §3 — applicants must be 18+; the result and plan are still delivered. */
 export const UNDER_18_COPY =
-  "Applicants must be at least 18. Save your Seven-Day Plan and revisit Body Rebuild when you are eligible to apply.";
+  "BNL Plus plans are for adults 18 and older. Save your Seven-Day Plan and come back when you are 18.";

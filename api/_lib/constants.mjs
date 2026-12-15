@@ -1,5 +1,5 @@
 /**
- * Locked vocabularies for the Body Rebuild Restart Assessment.
+ * Locked vocabularies for the Restart Assessment.
  *
  * Source of truth: BNL_Plus_Restart_Assessment_GoHighLevel_Implementation_Handoff_v1
  * (sections 3, 8, 11.2, 12, appendix A).
@@ -10,8 +10,8 @@
  */
 
 export const ASSESSMENT_VERSION = process.env.ASSESSMENT_VERSION || "restart-assessment-v1";
-export const SCORING_VERSION = process.env.SCORING_VERSION || "restart-scoring-v1";
-export const RESULT_CONTENT_VERSION = process.env.RESULT_CONTENT_VERSION || "restart-result-v1";
+export const SCORING_VERSION = process.env.SCORING_VERSION || "restart-scoring-v2";
+export const RESULT_CONTENT_VERSION = process.env.RESULT_CONTENT_VERSION || "restart-result-v2";
 
 /* ============================================================
    Canonical enum values (handoff §11.2, §8.2)
@@ -53,7 +53,16 @@ export const CATEGORIES = [
 
 export const READINESS_LABELS = ["Restarting", "Rebuilding", "Ready to Progress"];
 export const TRAINING_LEVELS = ["Foundation", "Build", "Performance"];
-export const SUPPORT_TIERS = ["Essentials", "Coaching", "Private"];
+// The plan the assessment recommends (Dec 2026 offers). Values are sent to the
+// GoHighLevel "RA Likely Support Tier" choice field, so that field needs these
+// options before this ships.
+export const SUPPORT_TIERS = ["Coaching", "Training Blueprint", "Nutrition Blueprint"];
+
+/** Results stored before the Dec 2026 offer change, re-rendered under today's plans. */
+export const LEGACY_TIER_MAP = { Essentials: "Training Blueprint", Private: "Coaching" };
+
+/** Anchor on /plans for each recommendation. */
+export const TIER_OFFER_KEY = { Coaching: "coaching", "Training Blueprint": "training", "Nutrition Blueprint": "nutrition" };
 
 /* ============================================================
    Bridge from the live website's <select> values to canonical.
@@ -97,13 +106,15 @@ export const LEGACY_VALUE_MAP = {
 };
 
 /* ============================================================
-   Pricing (handoff §3 — locked, all tiers are 16 weeks)
+   Pricing. Must match OFFERS in site/facts.mjs; scripts/check.mjs
+   fails the build if they drift. (site/ is not deployed, so the API
+   keeps its own copy.) One-time plans have no monthly price.
    ============================================================ */
 
 export const TIER_PRICING = {
-  Essentials: { monthlyPrice: 149, totalPrice: 596, priceDisplay: "$149 x 4" },
-  Coaching: { monthlyPrice: 229, totalPrice: 916, priceDisplay: "$229 x 4" },
-  Private: { monthlyPrice: 499, totalPrice: 1996, priceDisplay: "$499 x 4" },
+  Coaching: { monthlyPrice: 300, totalPrice: 300, priceDisplay: "$300/month" },
+  "Training Blueprint": { monthlyPrice: 0, totalPrice: 150, priceDisplay: "$150 one-time" },
+  "Nutrition Blueprint": { monthlyPrice: 0, totalPrice: 150, priceDisplay: "$150 one-time" },
 };
 
 /* ============================================================
@@ -123,7 +134,7 @@ export const CATEGORY_QUESTIONS = {
 /**
  * Restart Readiness sums Q1–Q15 only. Accountability (Q16–Q18) is
  * deliberately excluded — it drives Support Need instead, so that
- * training level and support tier stay independent decisions (§3).
+ * training level and the recommended plan stay independent decisions (§3).
  */
 export const READINESS_QUESTION_COUNT = 15;
 

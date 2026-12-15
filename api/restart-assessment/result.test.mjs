@@ -37,9 +37,10 @@ test("the page shows every element §16.4 requires", () => {
   assert.match(html, /Build/, "training level");
   assert.match(html, /Build - Gym Track/, "environment-specific program display");
   assert.match(html, /Schedule Control/, "biggest constraint");
-  assert.match(html, /Body Rebuild Coaching/, "likely support tier");
-  assert.match(html, /\$229\/month × 4 — \$916 total/, "exact four-payment price");
-  assert.match(html, /Find My Best Body Rebuild Tier/, "primary CTA");
+  assert.match(html, /BNL 1:1 Coaching/, "recommended plan");
+  assert.match(html, /\$300\/month/, "current price");
+  assert.match(html, /See My Recommended Plan/, "primary CTA");
+  assert.match(html, /href="\/plans#offer-coaching"/, "CTA points at the recommended plan");
   assert.match(html, /Download My Seven-Day Restart Plan/, "secondary CTA");
 });
 
@@ -65,13 +66,13 @@ test("the visitor's first name is greeted", () => {
 test("ROUTE-001: an under-18 result keeps the plan but loses the paid CTA", () => {
   const html = renderResult(submissionFor({ context: { ageRange: "Under 18" } }));
 
-  assert.ok(!html.includes("Find My Best Body Rebuild Tier"), "paid CTA must be removed");
+  assert.ok(!html.includes("See My Recommended Plan"), "paid CTA must be removed");
   assert.match(html, /Download My Seven-Day Restart Plan/, "the plan is still delivered");
-  assert.match(html, /Applicants must be at least 18/);
+  assert.match(html, /adults 18 and older/);
 });
 
-test("an adult result keeps the application CTA", () => {
-  assert.match(renderResult(submissionFor()), /Find My Best Body Rebuild Tier/);
+test("an adult result keeps the plan CTA", () => {
+  assert.match(renderResult(submissionFor()), /See My Recommended Plan/);
 });
 
 test("ROUTE-002: a pain concern shows the caution language and no clearance claim", () => {
@@ -86,23 +87,23 @@ test("no caution block appears when there is no concern", () => {
 });
 
 /* ============================================================
-   §15.2 — cohort messaging
+   Recommended plan (Dec 2026 offers)
    ============================================================ */
 
-test("the cohort line appears only for the Coaching tier", () => {
-  // All 2s -> supportNeed 3 -> Coaching
-  assert.match(renderResult(submissionFor()), /id="r-cohort"/);
-
-  // All 3s -> supportNeed 0 -> Essentials
-  const essentials = renderResult(submissionFor({ answers: new Array(18).fill(3) }));
-  assert.ok(!essentials.includes('id="r-cohort"'));
+test("a self-directed result points at a Blueprint, not coaching", () => {
+  // All 3s -> supportNeed 0 -> Training Blueprint
+  const html = renderResult(submissionFor({ answers: new Array(18).fill(3) }));
+  assert.match(html, /Custom Training Blueprint/);
+  assert.match(html, /\$150 one-time/);
+  assert.match(html, /href="\/plans#offer-training"/);
 });
 
-test("the rendered cohort line carries no hardcoded date", () => {
-  const html = renderResult(submissionFor());
-  const line = html.slice(html.indexOf('id="r-cohort"'), html.indexOf('id="r-cohort"') + 300);
-
-  assert.ok(!/August|September|\b20\d\d\b/.test(line), "must be evergreen; cohort.js adds dates");
+test("a result saved under a retired tier shows today's plan and price", () => {
+  const legacy = submissionFor({ answers: new Array(18).fill(3) });
+  legacy.results = { ...legacy.results, likelySupportTier: "Essentials", monthlyPrice: 149, totalPrice: 596, priceDisplay: "$149 x 4" };
+  const html = renderResult(legacy);
+  assert.match(html, /Custom Training Blueprint/);
+  assert.ok(!/\$149|Essentials|Body Rebuild|cohort/i.test(html), "no retired offer may appear");
 });
 
 /* ============================================================

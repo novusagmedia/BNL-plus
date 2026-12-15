@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Body Rebuild Restart Assessment | BNL Plus</title>
+<title>Restart Assessment | BNL Plus</title>
 <meta name="description" content="Answer 18 questions to find your restart readiness, likely training level, biggest constraint, and the support level that fits your situation." />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -190,7 +190,7 @@
     <a href="/" class="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-4" aria-label="BNL Plus — Home">
       <img src="assets/logo-black.png" alt="BNL Plus" class="h-7 w-auto" />
     </a>
-    <p class="eyebrow text-stone hidden sm:block">Body Rebuild Restart Assessment</p>
+    <p class="eyebrow text-stone hidden sm:block">Restart Assessment</p>
     <a href="/restart-assessment" class="navlink">Exit</a>
   </div>
   <div class="h-[3px] bg-mist" aria-hidden="true">
@@ -220,7 +220,7 @@
   <div class="max-w-xl mx-auto px-5 md:px-8 py-14 md:py-20">
     <div class="fade-in">
       <p class="eyebrow text-stone mb-4">One Last Step</p>
-      <h1 class="font-display font-extrabold display-tight text-black text-3xl md:text-4xl">Unlock Your Body Rebuild Restart Result</h1>
+      <h1 class="font-display font-extrabold display-tight text-black text-3xl md:text-4xl">Unlock Your Restart Result</h1>
       <form id="gate-form" class="mt-9 space-y-5" novalidate>
         <div class="field" data-field="firstName">
           <label for="f-first">First name</label>
@@ -311,7 +311,7 @@
 <section id="phase-result" class="phase" aria-label="Your result">
   <div class="max-w-3xl mx-auto px-5 md:px-8 py-14 md:py-20">
     <div class="fade-in">
-      <p class="eyebrow text-stone mb-4">Your Body Rebuild Restart Result</p>
+      <p class="eyebrow text-stone mb-4">Your Restart Result</p>
       <h1 id="r-greeting" class="font-display font-extrabold display-tight text-black text-3xl md:text-[2.6rem]"></h1>
 
       <!-- readiness -->
@@ -344,12 +344,11 @@
 
       <!-- support fit -->
       <div class="mt-6 border-2 border-black bg-white rounded-md p-7 md:p-9">
-        <p class="eyebrow text-stone mb-2">Your Likely Support Fit</p>
+        <p class="eyebrow text-stone mb-2">The Plan That Fits You Best</p>
         <p id="r-tier-title" class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl"></p>
         <p id="r-tier-price" class="mt-2 text-[0.95rem] font-semibold text-ink"></p>
         <p id="r-tier-sugg" class="mt-4 text-[0.95rem] leading-[1.7] text-graphite"></p>
         <p id="r-tier-desc" class="mt-3 text-[0.95rem] leading-[1.7] text-graphite"></p>
-        <p id="r-cohort" class="mt-4 text-[0.85rem] text-stone hidden"></p>
       </div>
 
       <!-- caution / age notes -->
@@ -358,13 +357,13 @@
 
       <!-- CTA -->
       <div class="mt-12 text-center">
-        <h2 class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">Your assessment shows where you are now. Body Rebuild gives you the complete 16-week system.</h2>
-        <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Apply so BNL Plus can confirm your training level, accountability needs, and safest starting point.</p>
+        <h2 class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">Your assessment shows where you are now. A plan built for you takes it from here.</h2>
+        <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Every BNL Plus plan is built from your intake and ready in the Everfit app within 7 days.</p>
         <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
-          <a id="r-cta-apply" href="/apply" class="btn btn-primary">Find My Best Body Rebuild Tier</a>
+          <a id="r-cta-apply" href="/plans#offers" class="btn btn-primary">See My Recommended Plan</a>
           <a href="/seven-day-plan" class="btn btn-secondary">Download My Seven-Day Restart Plan</a>
         </div>
-        <p class="mt-4 text-[0.85rem] text-stone">Not ready to apply? Begin with Day 1 today and use your results to guide the next seven days.</p>
+        <p class="mt-4 text-[0.85rem] text-stone">Not ready yet? Begin with Day 1 today and use your results to guide the next seven days. <a href="/plans" class="underline underline-offset-4">See all plans</a>.</p>
         <p class="mt-8"><button id="r-retake" class="navlink" type="button">Retake the assessment</button></p>
       </div>
     </div>
@@ -436,15 +435,15 @@ const OBSTACLE_TO_CATEGORY = {
   "Pain or concern": "energyRecovery",
 };
 
+/* Mirrors TIER_PRICING in api/_lib/constants.mjs (and OFFERS in site/facts.mjs). */
 const PRICES = {
-  essentials: { monthly: 149, payments: 4, total: 596 },
-  coaching: { monthly: 229, payments: 4, total: 916 },
-  private: { monthly: 499, payments: 4, total: 1996 },
+  coaching: { display: "$300/month" },
+  training: { display: "$150 one-time" },
+  nutrition: { display: "$150 one-time" },
 };
 
-/* Cohort dates live in assets/cohort.js so one edit updates the whole site.
-   Applications never close: once a deadline passes, every surface falls back to
-   evergreen "next cohort" copy rather than advertising a date already gone. */
+/* Results saved in this browser before the Dec 2026 offer change. */
+const LEGACY_TIERS = { essentials: "training", private: "coaching" };
 
 function calculateResult(answers, context) {
   const categories = {};
@@ -462,8 +461,6 @@ function calculateResult(answers, context) {
   else if (restartReadiness >= 31 && categories.strengthConfidence >= 8 && categories.trainingConsistency >= 7) level = "performance";
   else level = "build";
 
-  const supportTier = supportNeed <= 2 ? "essentials" : supportNeed <= 6 ? "coaching" : "private";
-
   const lowest = Math.min(...Object.values(categories));
   const tied = Object.keys(categories).filter((k) => categories[k] === lowest);
   const obstacleCat = OBSTACLE_TO_CATEGORY[context.biggestObstacle];
@@ -471,10 +468,12 @@ function calculateResult(answers, context) {
     ? obstacleCat
     : CONSTRAINT_FALLBACK_ORDER.find((k) => tied.includes(k));
 
+  // Same rule as resolveSupportTier in api/_lib/scoring.mjs.
+  const supportTier = supportNeed >= 3 ? "coaching" : constraint === "nutritionStructure" ? "nutrition" : "training";
+
   return {
     categories, restartReadiness, supportNeed, readiness, level, supportTier, constraint,
     price: PRICES[supportTier],
-    showCohort: supportTier === "coaching",
     flags: {
       under18: context.ageRange === "Under 18",
       painConcern: context.biggestObstacle === "Pain or concern",
@@ -506,9 +505,9 @@ const CONSTRAINT_COPY = {
 };
 
 const TIER_COPY = {
-  essentials: { name: "Body Rebuild Essentials", sugg: "Your answers suggest that you can execute independently when the correct plan is in front of you.", desc: "Essentials gives you the 16-week program, progression rules, nutrition foundations, and self-directed tools without coaching calls or individual adjustments." },
-  coaching: { name: "Body Rebuild Coaching", sugg: "Your answers suggest that a plan alone may not be enough. Weekly feedback and accountability are likely to improve your follow-through.", desc: "Coaching adds personalized starting targets, weekly written review, one form video per week, group accountability, and data-based adjustments." },
-  private: { name: "Body Rebuild Private", sugg: "Your answers suggest that you are more likely to succeed with private accountability, faster feedback, and more individualized problem-solving.", desc: "Private adds weekly 1:1 coaching, same-business-day support, deeper training and nutrition adjustments, up to two form videos per week, and one monthly live training session." },
+  coaching: { name: "BNL 1:1 Coaching", sugg: "Your answers suggest that a plan alone may not be enough. Check-ins, follow-ups, and adjustments are likely to improve your follow-through.", desc: "1:1 Coaching includes a custom workout plan, meal recommendations, one or two 1:1 sessions with Elijah a month, follow-ups, and adjustments as you progress." },
+  training: { name: "Custom Training Blueprint", sugg: "Your answers suggest that you can follow through on your own when the right plan is in front of you.", desc: "The Custom Training Blueprint is a workout plan built for your goal, level, schedule, and equipment. You follow it on your own, with no check-ins." },
+  nutrition: { name: "Custom Nutrition Blueprint", sugg: "Your answers suggest that you can follow through on your own, and that nutrition is where a plan will help most.", desc: "The Custom Nutrition Blueprint is a meal plan built for your calories, macros, food preferences, and schedule. You follow it on your own, with no check-ins." },
 };
 
 const CAT_LABELS = {
@@ -819,28 +818,18 @@ function renderResult(contact, r) {
   document.getElementById("r-constraint-title").textContent = CONSSTRAINT_SAFE(r.constraint).label;
   document.getElementById("r-constraint-copy").textContent = CONSSTRAINT_SAFE(r.constraint).copy;
 
-  const tier = TIER_COPY[r.supportTier];
+  // Results restored from an older saved session may carry a retired tier key.
+  const tierKey = TIER_COPY[r.supportTier] ? r.supportTier : LEGACY_TIERS[r.supportTier] || "coaching";
+  const tier = TIER_COPY[tierKey];
   document.getElementById("r-tier-title").textContent = tier.name;
-  document.getElementById("r-tier-price").textContent =
-    `$${r.price.monthly}/month × ${r.price.payments} — $${r.price.total.toLocaleString()} total`;
+  document.getElementById("r-tier-price").textContent = PRICES[tierKey].display;
   document.getElementById("r-tier-sugg").textContent = tier.sugg;
   document.getElementById("r-tier-desc").textContent = tier.desc;
-
-  const cohortEl = document.getElementById("r-cohort");
-  // `cohortBlock` is read for results restored from an earlier version's
-  // localStorage; new results use showCohort.
-  if (r.showCohort ?? Boolean(r.cohortBlock)) {
-    cohortEl.textContent = window.BNL_COHORT
-      ? window.BNL_COHORT.resultLine()
-      : "Applications are open for the next Coaching cohort.";
-    cohortEl.classList.remove("hidden");
-  } else {
-    cohortEl.classList.add("hidden");
-  }
+  document.getElementById("r-cta-apply").href = "/plans#offer-" + tierKey;
 
   const caution = document.getElementById("r-caution");
   if (r.flags.painConcern) {
-    caution.textContent = "You selected a pain or health concern as your biggest obstacle. BNL Plus may modify exercises within fitness-coaching scope, but it does not diagnose injuries or provide rehabilitation. Medical clearance may be required before participation.";
+    caution.textContent = "You selected a pain or health concern as your biggest obstacle. BNL Plus may modify exercises within fitness-coaching scope, but it does not diagnose injuries or provide rehabilitation. Medical clearance may be required before Elijah builds your plan.";
     caution.classList.remove("hidden");
   } else {
     caution.classList.add("hidden");
@@ -849,7 +838,7 @@ function renderResult(contact, r) {
   const under18 = document.getElementById("r-under18");
   const applyBtn = document.getElementById("r-cta-apply");
   if (r.flags.under18) {
-    under18.textContent = "Applicants must be at least 18. Save your Seven-Day Plan and revisit Body Rebuild when you are eligible to apply.";
+    under18.textContent = "BNL Plus plans are for adults 18 and older. Save your Seven-Day Plan and come back when you are 18.";
     under18.classList.remove("hidden");
     applyBtn.style.display = "none";
   } else {
@@ -892,7 +881,7 @@ document.getElementById("r-retake").addEventListener("click", () => {
 })();
 </script>
 
-<script defer src="/assets/cohort.js"></script>
+<script defer src="/assets/track.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -132,12 +132,6 @@
 
 <body class="bg-white text-graphite antialiased">
 
-<!-- ============ COHORT BANNER ============ -->
-<div class="bg-black text-white text-center px-4 py-2.5">
-  <p class="text-[0.78rem] font-medium tracking-wide" data-cohort="banner">
-    Applications are open for the next Body Rebuild Coaching cohort. Limited to 10 participants.
-  </p>
-</div>
 
 <!-- ============ HEADER ============ -->
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-line">
@@ -146,15 +140,15 @@
       <img src="/assets/logo-black.png" alt="BNL Plus" class="h-7 w-auto" />
     </a>
     <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
-      <a class="navlink" href="/body-rebuild">Body Rebuild</a>
-      <a class="navlink" href="/tiers">Compare Tiers</a>
+      <a class="navlink" href="/plans">Plans & Pricing</a>
       <a class="navlink" href="/founder">Founder Story</a>
+      <a class="navlink" href="/restart-assessment">Free Assessment</a>
       <a class="navlink" href="/faq">FAQ</a>
-      <a class="navlink" href="/apply">Apply</a>
       <a class="navlink" href="/guides" aria-current="page">Guides</a>
+      <a class="navlink" href="/contact">Contact</a>
     </nav>
     <div class="hidden lg:block">
-      <a href="/restart-assessment" class="btn btn-primary !py-2.5 !px-5 text-sm">Take the Free Restart Assessment</a>
+      <a href="/plans#offers" class="btn btn-primary !py-2.5 !px-5 text-sm">Choose My Plan</a>
     </div>
     <button id="menu-btn" class="lg:hidden p-2 -mr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-black" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <svg id="icon-open" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
@@ -167,13 +161,13 @@
   </div>
   <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white">
     <nav class="px-5 py-4 flex flex-col gap-1" aria-label="Mobile">
-      <a class="navlink py-2.5 border-b border-mist" href="/body-rebuild">Body Rebuild</a>
-      <a class="navlink py-2.5 border-b border-mist" href="/tiers">Compare Tiers</a>
+      <a class="navlink py-2.5 border-b border-mist" href="/plans">Plans & Pricing</a>
       <a class="navlink py-2.5 border-b border-mist" href="/founder">Founder Story</a>
+      <a class="navlink py-2.5 border-b border-mist" href="/restart-assessment">Free Assessment</a>
       <a class="navlink py-2.5 border-b border-mist" href="/faq">FAQ</a>
-      <a class="navlink py-2.5 border-b border-mist" href="/apply">Apply</a>
-      <a class="navlink py-2.5" href="/guides" aria-current="page">Guides</a>
-      <a href="/restart-assessment" class="btn btn-primary mt-3 w-full">Take the Free Restart Assessment</a>
+      <a class="navlink py-2.5 border-b border-mist" href="/guides" aria-current="page">Guides</a>
+      <a class="navlink py-2.5" href="/contact">Contact</a>
+      <a href="/plans#offers" class="btn btn-primary mt-3 w-full">Choose My Plan</a>
     </nav>
   </div>
 </header>
@@ -230,7 +224,7 @@
         <p class="mt-5 font-display font-bold text-black text-lg">Structured strength for real life.</p>
         <p class="mt-1 text-[0.85rem] text-stone">A Bluffs Nutrition Lounge Brand</p>
         <p class="mt-6 text-[0.85rem] leading-relaxed text-stone max-w-sm">
-          Online coaching available across the United States. Local Private sessions are available in the Scottsbluff, Nebraska area by appointment.
+          Online coaching available across the United States, based in Scottsbluff, Nebraska.
         </p>
         <nav class="mt-5 flex flex-wrap gap-x-5 gap-y-2" aria-label="Social profiles">
           <a class="footlink" href="https://www.instagram.com/22jusslijah" rel="noopener" target="_blank">Instagram</a>
@@ -239,18 +233,16 @@
         </nav>
       </div>
       <nav class="lg:col-span-4 grid grid-cols-2 gap-x-8 gap-y-3 content-start" aria-label="Footer">
-        <a class="footlink" href="/body-rebuild">Body Rebuild</a>
-        <a class="footlink" href="/tiers">Compare Tiers</a>
+        <a class="footlink" href="/plans">Plans & Pricing</a>
         <a class="footlink" href="/founder">Founder Story</a>
         <a class="footlink" href="/restart-assessment">Restart Assessment</a>
-        <a class="footlink" href="/apply">Apply</a>
         <a class="footlink" href="/faq">FAQ</a>
         <a class="footlink" href="/guides" aria-current="page">Guides</a>
         <a class="footlink" href="/contact">Contact</a>
         <a class="footlink" href="/policies">Policies</a>
       </nav>
       <div class="lg:col-span-3">
-        <a href="/restart-assessment" class="btn btn-primary w-full lg:w-auto">Take the Free Restart Assessment</a>
+        <a href="/plans#offers" class="btn btn-primary w-full lg:w-auto">Choose My Plan</a>
       </div>
     </div>
 
@@ -279,7 +271,7 @@
     document.getElementById("icon-close").classList.toggle("hidden", !open);
   });
 </script>
-<script defer src="/assets/cohort.js"></script>
+<script defer src="/assets/track.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

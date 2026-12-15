@@ -26,6 +26,7 @@ import {
   TIER_COPY,
   UNDER_18_COPY,
 } from "../_lib/result-copy.mjs";
+import { LEGACY_TIER_MAP, TIER_OFFER_KEY, TIER_PRICING } from "../_lib/constants.mjs";
 
 const PLAN_URL = () => process.env.SEVEN_DAY_PLAN_URL || "/seven-day-plan";
 
@@ -100,7 +101,7 @@ function layout({ title, body }) {
     <a href="/" class="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-4" aria-label="BNL Plus — Home">
       <img src="/assets/logo-black.png" alt="BNL Plus" class="h-7 w-auto" />
     </a>
-    <p class="eyebrow text-stone hidden sm:block">Body Rebuild Restart Result</p>
+    <p class="eyebrow text-stone hidden sm:block">Restart Result</p>
     <a href="/" class="navlink">Home</a>
   </div>
 </header>
@@ -116,7 +117,6 @@ ${body}
   </div>
 </footer>
 
-<script defer src="/assets/cohort.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>`;
@@ -145,14 +145,17 @@ function renderResult(submission) {
   const readiness = READINESS_COPY[results.readinessLabel] ?? READINESS_COPY.Rebuilding;
   const level = LEVEL_COPY[results.trainingLevel] ?? LEVEL_COPY.Build;
   const constraint = CONSTRAINT_COPY[results.biggestConstraint] ?? CONSTRAINT_COPY["Schedule Control"];
-  const tier = TIER_COPY[results.likelySupportTier] ?? TIER_COPY.Coaching;
-
-  const priceLine = `$${results.monthlyPrice}/month × 4 — $${Number(results.totalPrice).toLocaleString()} total`;
+  // Results saved under the retired tiers are shown under today's plans and
+  // prices, never the old ones.
+  const stored = results.likelySupportTier;
+  const tierKey = TIER_COPY[stored] ? stored : LEGACY_TIER_MAP[stored] ?? "Coaching";
+  const tier = TIER_COPY[tierKey];
+  const priceLine = TIER_PRICING[tierKey].priceDisplay;
 
   // §3: under-18 keeps the result and the plan, loses only the paid CTA.
-  const applyCta = results.under18
+  const planCta = results.under18
     ? ""
-    : `<a href="/apply" class="btn btn-primary">Find My Best Body Rebuild Tier</a>`;
+    : `<a href="/plans#offer-${TIER_OFFER_KEY[tierKey]}" class="btn btn-primary">See My Recommended Plan</a>`;
 
   const cautionBlock = results.painCaution
     ? `<p class="mt-6 text-[0.85rem] leading-[1.7] text-stone border border-line rounded-md p-5 bg-white">${esc(CAUTION_COPY)}</p>`
@@ -162,24 +165,11 @@ function renderResult(submission) {
     ? `<p class="mt-6 text-[0.85rem] leading-[1.7] text-stone border border-line rounded-md p-5 bg-white">${esc(UNDER_18_COPY)}</p>`
     : "";
 
-  // Coaching only (§15.2). Rendered evergreen; cohort.js upgrades it to dated
-  // copy while a cohort is current, so this can never show a passed deadline.
-  const cohortBlock =
-    results.likelySupportTier === "Coaching"
-      ? `<p id="r-cohort" class="mt-4 text-[0.85rem] text-stone">Applications are open for the next Coaching cohort. Your start date is confirmed with you when you apply.</p>
-         <script>
-           document.addEventListener("DOMContentLoaded", function () {
-             if (window.BNL_COHORT) {
-               document.getElementById("r-cohort").textContent = window.BNL_COHORT.resultLine();
-             }
-           });
-         </script>`
-      : "";
 
   return layout({
-    title: "Your Body Rebuild Restart Result | BNL Plus",
+    title: "Your Restart Result | BNL Plus",
     body: `<div class="max-w-3xl mx-auto px-5 md:px-8 py-14 md:py-20">
-  <p class="eyebrow text-stone mb-4">Your Body Rebuild Restart Result</p>
+  <p class="eyebrow text-stone mb-4">Your Restart Result</p>
   <h1 class="font-display font-extrabold display-tight text-black text-3xl md:text-[2.6rem]">${esc(firstName)}, your result is ready.</h1>
 
   <div class="mt-10 border border-line bg-white rounded-md p-7 md:p-9">
@@ -209,25 +199,24 @@ function renderResult(submission) {
   </div>
 
   <div class="mt-6 border-2 border-black bg-white rounded-md p-7 md:p-9">
-    <p class="eyebrow text-stone mb-2">Your Likely Support Fit</p>
+    <p class="eyebrow text-stone mb-2">The Plan That Fits You Best</p>
     <p class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">${esc(tier.name)}</p>
     <p class="mt-2 text-[0.95rem] font-semibold text-ink">${esc(priceLine)}</p>
     <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite">${esc(tier.sugg)}</p>
     <p class="mt-3 text-[0.95rem] leading-[1.7] text-graphite">${esc(tier.desc)}</p>
-    ${cohortBlock}
   </div>
 
   ${cautionBlock}
   ${under18Block}
 
   <div class="mt-12 text-center">
-    <h2 class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">Your assessment shows where you are now. Body Rebuild gives you the complete 16-week system.</h2>
-    <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Apply so BNL Plus can confirm your training level, accountability needs, and safest starting point.</p>
+    <h2 class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">Your assessment shows where you are now. A plan built for you takes it from here.</h2>
+    <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Every BNL Plus plan is built from your intake and ready in the Everfit app within 7 days.</p>
     <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
-      ${applyCta}
+      ${planCta}
       <a href="${esc(PLAN_URL())}" class="btn btn-secondary">Download My Seven-Day Restart Plan</a>
     </div>
-    <p class="mt-4 text-[0.85rem] text-stone">Not ready to apply? Begin with Day 1 today and use your results to guide the next seven days.</p>
+    <p class="mt-4 text-[0.85rem] text-stone">Not ready yet? Begin with Day 1 today and use your results to guide the next seven days. <a href="/plans" class="underline underline-offset-4">See all plans</a>.</p>
   </div>
 </div>`,
   });

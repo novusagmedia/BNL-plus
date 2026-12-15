@@ -1,5 +1,4 @@
-import { PROGRAM } from "../facts.mjs";
-import { R_BODY_REBUILD, R_ASSESSMENT, G_RECOMP } from "../related.mjs";
+import { R_PLANS, R_ASSESSMENT, G_RECOMP } from "../related.mjs";
 
 // Target terms (Semrush US, 2026-09-22): how to start working out again
 // 390/KD 19 · how to get back into working out 390/KD 30 · getting back in
@@ -55,18 +54,12 @@ export default {
     ["h2", "At home or at a gym"],
     ["p", "Either works. Pick the one you will actually get to three times a week. At home, adjustable dumbbells, resistance bands, a bench or sturdy chair, and safe floor space are enough to train every major muscle group. A gym gives you more equipment and a place that means \"training\", which helps some people show up."],
 
-    ["h2", "How Body Rebuild handles the restart"],
-    ["p", `Body Rebuild is built around this problem. It runs ${PROGRAM.weeks} weeks in four phases, with ${PROGRAM.requiredWorkouts} required workouts a week and an optional fourth:`],
-    ["list", [
-      "**Rebuild (weeks 1 to 4):** technique, consistency, starting loads, and managing soreness.",
-      "**Build (weeks 5 to 8):** adding reps and load, and building work capacity.",
-      "**Strengthen (weeks 9 to 12):** progressive overload and technique under more effort.",
-      "**Consolidate (weeks 13 to 16):** showing the progress and building independence for what comes next.",
-    ]],
-    ["p", "Every track has a Home and a Gym version, at Foundation, Build, or Performance level. The [Restart Assessment](/restart-assessment) suggests which level fits where you are now."],
+    ["h2", "Getting a plan built for you"],
+    ["p", "If you would rather not build the first weeks yourself, BNL Plus can. A Custom Training Blueprint is a workout plan built for your goal, level, schedule, and equipment, at home or in a gym. If you want someone checking in and adjusting the plan as you go, 1:1 Coaching with Elijah adds sessions, follow-ups, and accountability."],
+    ["p", "Not sure which fits? The free [Restart Assessment](/restart-assessment) takes about five minutes and points you to a starting level and a plan. You can also [compare the plans](/plans) side by side."],
 
     ["h2", "When to check with a doctor first"],
-    ["p", "If you have pain, an injury, a heart condition or another medical condition, or you are simply unsure, talk to your doctor before you start. BNL Plus screens every applicant's health readiness and may ask for medical clearance. It provides fitness and general nutrition coaching, and it does not diagnose or treat injuries."],
+    ["p", "If you have pain, an injury, a heart condition or another medical condition, or you are simply unsure, talk to your doctor before you start. BNL Plus asks about your health on the intake form and may ask for medical clearance before building your plan. It provides fitness and general nutrition coaching, and it does not diagnose or treat injuries."],
 
     ["faq", [
       ["How many days a week should I work out when I'm starting again?", "Two to three strength sessions a week is a practical start. The CDC guideline for adults is muscle-strengthening work on at least two days a week, plus 150 minutes of moderate activity such as brisk walking."],
@@ -86,5 +79,5 @@ export default {
     },
   ],
 
-  related: [G_RECOMP, R_ASSESSMENT, R_BODY_REBUILD],
+  related: [G_RECOMP, R_ASSESSMENT, R_PLANS],
 };

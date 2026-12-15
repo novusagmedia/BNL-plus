@@ -42,8 +42,8 @@ export function calculateAssessment(answers, context) {
 
   const readinessLabel = resolveReadinessLabel(restartReadiness);
   const trainingLevel = resolveTrainingLevel(restartReadiness, categories);
-  const likelySupportTier = resolveSupportTier(supportNeed);
   const biggestConstraint = resolveConstraint(categories, context.biggestObstacle);
+  const likelySupportTier = resolveSupportTier(supportNeed, biggestConstraint);
   const programDisplay = resolveProgramDisplay(trainingLevel, context.trainingEnvironment);
 
   return {
@@ -92,11 +92,14 @@ function resolveTrainingLevel(restartReadiness, categories) {
   return "Build";
 }
 
-/* §12.5 */
-function resolveSupportTier(supportNeed) {
-  if (supportNeed <= 2) return "Essentials";
-  if (supportNeed <= 6) return "Coaching";
-  return "Private";
+/* Dec 2026 offers (replaces §12.5's Essentials/Coaching/Private split).
+   Anyone who needs outside accountability (Support Need 3+) is pointed to
+   1:1 Coaching. People who follow through on their own get a Blueprint:
+   the Nutrition Blueprint when nutrition is their biggest constraint,
+   otherwise the Training Blueprint. */
+function resolveSupportTier(supportNeed, biggestConstraint) {
+  if (supportNeed >= 3) return "Coaching";
+  return biggestConstraint === "Nutrition Structure" ? "Nutrition Blueprint" : "Training Blueprint";
 }
 
 /* §12.6 — lowest category wins; ties defer to the visitor's stated obstacle,

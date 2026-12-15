@@ -34,16 +34,16 @@ const score = (answers, context = {}) =>
    Appendix D — required scoring fixtures
    ============================================================ */
 
-test("SCORE-001: all answers 0 → Restarting / Foundation / Private", () => {
+test("SCORE-001: all answers 0 → Restarting / Foundation / Coaching", () => {
   const { scores, results } = score(fill(0));
 
   assert.equal(scores.restartReadiness, 0);
   assert.equal(scores.supportNeed, 9);
   assert.equal(results.readinessLabel, "Restarting");
   assert.equal(results.trainingLevel, "Foundation");
-  assert.equal(results.likelySupportTier, "Private");
-  assert.equal(results.monthlyPrice, 499);
-  assert.equal(results.totalPrice, 1996);
+  assert.equal(results.likelySupportTier, "Coaching");
+  assert.equal(results.monthlyPrice, 300);
+  assert.equal(results.priceDisplay, "$300/month");
 });
 
 test("SCORE-002: all answers 2 → Rebuilding / Build / Coaching", () => {
@@ -55,20 +55,21 @@ test("SCORE-002: all answers 2 → Rebuilding / Build / Coaching", () => {
   assert.equal(results.readinessLabel, "Rebuilding");
   assert.equal(results.trainingLevel, "Build");
   assert.equal(results.likelySupportTier, "Coaching");
-  assert.equal(results.monthlyPrice, 229);
-  assert.equal(results.totalPrice, 916);
+  assert.equal(results.monthlyPrice, 300);
+  assert.equal(results.totalPrice, 300);
 });
 
-test("SCORE-003: all answers 3 → Ready to Progress / Performance / Essentials", () => {
+test("SCORE-003: all answers 3 → Ready to Progress / Performance / Training Blueprint", () => {
   const { scores, results } = score(fill(3));
 
   assert.equal(scores.restartReadiness, 45);
   assert.equal(scores.supportNeed, 0);
   assert.equal(results.readinessLabel, "Ready to Progress");
   assert.equal(results.trainingLevel, "Performance");
-  assert.equal(results.likelySupportTier, "Essentials");
-  assert.equal(results.monthlyPrice, 149);
-  assert.equal(results.totalPrice, 596);
+  assert.equal(results.likelySupportTier, "Training Blueprint");
+  assert.equal(results.monthlyPrice, 0);
+  assert.equal(results.totalPrice, 150);
+  assert.equal(results.priceDisplay, "$150 one-time");
 });
 
 test("SCORE-004: high readiness but Strength Confidence 3 → Foundation override", () => {
@@ -201,10 +202,32 @@ test("support tier boundaries land on the documented side", () => {
     return score(answers).results.likelySupportTier;
   };
 
-  assert.equal(atSupportNeed(2), "Essentials");
+  // Support Need 0–2 → a Blueprint; 3+ → 1:1 Coaching (Dec 2026 offers).
+  assert.notEqual(atSupportNeed(2), "Coaching");
   assert.equal(atSupportNeed(3), "Coaching");
   assert.equal(atSupportNeed(6), "Coaching");
-  assert.equal(atSupportNeed(7), "Private");
+  assert.equal(atSupportNeed(9), "Coaching");
+});
+
+test("a self-directed visitor whose biggest constraint is nutrition gets the Nutrition Blueprint", () => {
+  const answers = fill(3);
+  answers[6] = 0; // Q7–Q9: Nutrition Structure is the single lowest category
+  answers[7] = 0;
+  answers[8] = 1;
+  const { scores, results } = score(answers);
+  assert.equal(scores.supportNeed, 0);
+  assert.equal(results.biggestConstraint, "Nutrition Structure");
+  assert.equal(results.likelySupportTier, "Nutrition Blueprint");
+  assert.equal(results.priceDisplay, "$150 one-time");
+});
+
+test("a self-directed visitor with any other constraint gets the Training Blueprint", () => {
+  const answers = fill(3);
+  answers[12] = 0; // Q13–Q15: Schedule Control is the single lowest category
+  answers[13] = 1;
+  const { results } = score(answers);
+  assert.equal(results.biggestConstraint, "Schedule Control");
+  assert.equal(results.likelySupportTier, "Training Blueprint");
 });
 
 /* ============================================================

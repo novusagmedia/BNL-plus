@@ -6,9 +6,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { SITE, TIERS, NEVER_WRITE } from "../site/facts.mjs";
+import { SITE, OFFERS, NEVER_WRITE } from "../site/facts.mjs";
 import { header, footer } from "../site/chrome.mjs";
 import { TITLE_MAX, DESC_MAX, faqText, FAQ_ITEM_RE } from "../site/article.mjs";
+import * as apiConstants from "../api/_lib/constants.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
@@ -23,7 +24,7 @@ const indexable = pages.filter((p) => !/name="robots" content="[^"]*noindex/.tes
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ");
 
 // Funnel utility pages keep their own stripped-down header and footer.
-const UTILITY_PAGES = new Set(["404.html", "assessment-start.html", "seven-day-plan.html", "payment.html"]);
+const UTILITY_PAGES = new Set(["404.html", "assessment-start.html", "seven-day-plan.html", "start.html", "welcome.html"]);
 
 const results = [];
 function check(name, fn) {
@@ -136,8 +137,8 @@ if (exists("site/guides")) {
   }
 }
 
-check("Every dollar figure is a tier price or a sourced figure", (fail) => {
-  const tierFigures = TIERS.flatMap((t) => [t.monthly, t.total]);
+check("Every dollar figure is an offer price or a sourced figure", (fail) => {
+  const tierFigures = OFFERS.map((o) => o.price);
   let n = 0;
   for (const p of indexable) {
     // The guides hub quotes each guide's lead, so it may use any guide's figures.
@@ -147,10 +148,23 @@ check("Every dollar figure is a tier price or a sourced figure", (fail) => {
     for (const [, amount] of text(html[p]).matchAll(/\$([\d,]+)/g)) {
       n++;
       const v = Number(amount.replace(/,/g, ""));
-      if (!allowed.has(v)) fail(`${p}: $${amount} is not a tier price${g ? " or a sourced figure" : ""}`);
+      if (!allowed.has(v)) fail(`${p}: $${amount} is not an offer price${g ? " or a sourced figure" : ""}`);
     }
   }
   return `${n} dollar figures`;
+});
+
+check("Assessment prices match OFFERS (api/_lib/constants.mjs)", (fail) => {
+  const { TIER_PRICING, TIER_OFFER_KEY } = apiConstants;
+  for (const [tier, key] of Object.entries(TIER_OFFER_KEY)) {
+    const o = OFFERS.find((x) => x.key === key);
+    if (!o) { fail(`${tier}: no offer "${key}" in site/facts.mjs`); continue; }
+    const p = TIER_PRICING[tier];
+    if (!p || p.totalPrice !== o.price) fail(`${tier}: API price ${p?.totalPrice} vs site ${o.price}`);
+  }
+  for (const p of ["assessment-start.html"]) {
+    for (const o of OFFERS) if (!html[p].includes(`$${o.price}`)) fail(`${p}: no $${o.price} for ${o.key}`);
+  }
 });
 
 // ---- 7. Brand language ------------------------------------------------------------------
@@ -189,7 +203,7 @@ check("Sitemap entries exist and cover every indexable page", (fail) => {
 // ---- 9. Shared chrome has not drifted ---------------------------------------------------------
 
 check("Header and footer match site/chrome.mjs (build is current)", (fail) => {
-  const norm = (s) => s.replace(/ aria-current="page"/g, "").replace(/href="\/assessment-start"[^>]*>Start My Free Assessment/g, "CTA").replace(/href="\/restart-assessment"([^>]*)>Take the Free Restart Assessment/g, "CTA");
+  const norm = (s) => s.replace(/ aria-current="page"/g, "").replace(/href="\/assessment-start"[^>]*>Start My Free Assessment/g, "CTA").replace(/href="\/plans#offers"([^>]*)>Choose My Plan/g, "CTA");
   const h = norm(header()), f = norm(footer());
   for (const p of pages) {
     const ph = html[p].match(/<!-- ============ HEADER ============ -->[\s\S]*?<\/header>/)?.[0];

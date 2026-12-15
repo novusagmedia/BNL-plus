@@ -1,5 +1,4 @@
-import { PROGRAM } from "../facts.mjs";
-import { R_BODY_REBUILD, R_ASSESSMENT, G_RESTART } from "../related.mjs";
+import { R_PLANS, R_ASSESSMENT, G_RESTART } from "../related.mjs";
 
 // Target terms (Semrush US, 2026-09-22): body recomposition workout plan
 // 1,000/KD 16 · body recomposition plan 320/KD 22 · body recomposition
@@ -37,7 +36,7 @@ export default {
     ]],
 
     ["h2", "A sample week"],
-    ["p", `This is a general template, not a personal program. It follows the same shape as Body Rebuild: ${PROGRAM.requiredWorkouts} required strength sessions, walking on the days between, and an optional fourth session only when recovery allows.`],
+    ["p", "This is a general template, not a personal program: three strength sessions, walking on the days between, and an optional fourth session only when recovery allows. A Custom Training Blueprint from BNL Plus builds the same idea around your own goal, level, schedule, and equipment."],
     ["table", {
       caption: "A three-day full-body recomposition week",
       head: ["Day", "Session", "What it covers"],
@@ -74,19 +73,18 @@ export default {
       "**Weekly average body weight** rather than single weigh-ins.",
     ]],
     ["callout", {
-      title: "How Body Rebuild is set up",
+      title: "Want this built for you?",
       list: [
-        `**${PROGRAM.weeks} weeks in four phases:** Rebuild, Build, Strengthen, and Consolidate.`,
-        `**${PROGRAM.requiredWorkouts} required workouts a week** plus an optional Rebuild Accelerator session.`,
-        "**Six programs:** Foundation, Build, and Performance, each in a Home and a Gym version.",
-        "**Nutrition by macro, portion, or hybrid tracking,** depending on what you will actually keep doing. No rigid meal plans.",
+        "**Custom Training Blueprint:** a workout plan built for your goal, level, and schedule, at home or in a gym.",
+        "**Custom Nutrition Blueprint:** a meal plan built for your calories, macros, and the foods you like.",
+        "**1:1 Coaching:** your plan, plus sessions with Elijah, follow-ups, and adjustments as you progress.",
       ],
-      link: { href: "/body-rebuild", label: "See how Body Rebuild works" },
+      link: { href: "/plans", label: "See plans and pricing" },
     }],
 
     ["faq", [
       ["Can you lose fat and build muscle at the same time?", "Yes. Research reviewed by Barakat and colleagues in 2020 shows it in beginners, in people returning after a break, and in trained lifters. Progressive strength training and enough protein are the two main drivers. How much any one person changes varies a lot."],
-      ["How long does body recomposition take?", "The studies in the Barakat review measured changes over programs of about 6 to 11 weeks, and the size of the change varied widely between people. Body Rebuild runs 16 weeks."],
+      ["How long does body recomposition take?", "The studies in the Barakat review measured changes over programs of about 6 to 11 weeks, and the size of the change varied widely between people. Most people should plan on several months of consistent training, not several weeks."],
       ["How many days a week should I lift for body recomposition?", "Three full-body strength sessions a week is a practical plan when you are restarting. It meets the CDC's guideline of muscle-strengthening work on at least two days a week and leaves room to recover."],
       ["Do I have to count calories?", "Not necessarily. Some people do best tracking calories and protein, others with portion guides, and many with a mix. The best method is the one you will still be using in month three."],
     ]],
@@ -116,5 +114,5 @@ export default {
     },
   ],
 
-  related: [G_RESTART, R_BODY_REBUILD, R_ASSESSMENT],
+  related: [G_RESTART, R_PLANS, R_ASSESSMENT],
 };

@@ -16,7 +16,54 @@
   "headers": [
     {
       "source": "/api/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/tiers",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/tiers.html",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/body-rebuild",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/body-rebuild.html",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/apply",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/apply.html",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/payment",
+      "destination": "/plans",
+      "permanent": true
+    },
+    {
+      "source": "/payment.html",
+      "destination": "/plans",
+      "permanent": true
     }
   ]
 }

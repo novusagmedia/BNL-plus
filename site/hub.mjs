@@ -2,7 +2,7 @@
 
 import { SITE, BRAND } from "./facts.mjs";
 import { esc, trimDescription } from "./article.mjs";
-import { header, footer, COHORT_BANNER, HEAD_ASSETS, BASE_CSS, SITE_SCRIPT } from "./chrome.mjs";
+import { header, footer, HEAD_ASSETS, BASE_CSS, SITE_SCRIPT } from "./chrome.mjs";
 
 export function guidesHub(guides) {
   const title = "Guides for Restarting Strength Training | BNL Plus";
@@ -69,7 +69,6 @@ ${HEAD_ASSETS}
 
 <body class="bg-white text-graphite antialiased">
 
-${COHORT_BANNER}
 
 ${header({ active: "/guides" })}
 
