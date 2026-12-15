@@ -8,18 +8,17 @@
 //
 // Edit the facts, not the pages: `npm run generate` rewrites these blocks.
 
-import { BRAND, OFFERS, TERMS, COMPARE, TESTIMONIALS, usd } from "./facts.mjs";
+import { OFFERS, TERMS, COMPARE, TESTIMONIALS, usd } from "./facts.mjs";
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Square link when it exists; until then the button emails Elijah so no click is lost. */
-export function checkoutHref(o) {
-  if (o.checkoutUrl) return o.checkoutUrl;
-  const subject = encodeURIComponent(`BNL Plus: ${o.name}`);
-  const body = encodeURIComponent(`Hi Elijah, I'd like to start the ${o.name} (${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}).`);
-  return `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-}
+/** The two ways to start (no online checkout): book a free call, or DM Elijah. */
+const ext = `target="_blank" rel="noopener"`;
+export const bookLink = (cls, offerKey = "", label = TERMS.bookLabel) =>
+  `<a href="${esc(TERMS.bookingUrl)}" class="btn ${cls}" ${ext} data-cta="book_call"${offerKey ? ` data-offer="${offerKey}"` : ""}>${esc(label)}</a>`;
+export const talkLink = (cls, offerKey = "", label = TERMS.talkLabel) =>
+  `<a href="${esc(TERMS.talkUrl)}" class="btn ${cls}" ${ext} data-cta="talk_now"${offerKey ? ` data-offer="${offerKey}"` : ""}>${esc(label)}</a>`;
 
 const priceLine = (o, size = "text-5xl") =>
   `<p class="mt-4 font-display font-extrabold display-tight text-black ${size}">${usd(o.price)}<span class="ml-1.5 font-body text-base font-semibold tracking-normal text-stone">${esc(o.priceSuffix)}</span></p>`;
@@ -47,7 +46,7 @@ function card(o) {
 ${inc}${exc ? "\n" + exc : ""}
     </ul>
     <p class="mt-5 text-[0.8rem] text-stone">${esc(TERMS.delivery)} &middot; Delivered in the Everfit app</p>
-    <a href="${esc(checkoutHref(o))}" class="btn ${btn} mt-4 w-full" data-offer="${o.key}" data-checkout>${esc(o.cta)}</a>
+    ${bookLink(`${btn} mt-4 w-full`, o.key)}
   </article>`;
 }
 
@@ -62,7 +61,7 @@ ${cards}
 </div>
 <div class="mt-8 flex flex-col items-center gap-2 text-center">
   <p class="text-[0.9rem] font-semibold text-ink">${esc(TERMS.upgradeCredit)}</p>
-  <p class="text-[0.85rem] text-stone"><a class="underline underline-offset-4 hover:text-black" href="https://www.instagram.com/22jusslijah" rel="noopener" target="_blank" data-track="instagram_dm">${esc(TERMS.instagramDm)}</a></p>
+  <p class="text-[0.85rem] text-stone">Rather message first? <a class="underline underline-offset-4 font-semibold text-ink hover:text-black" href="${esc(TERMS.talkUrl)}" ${ext} data-cta="talk_now">${esc(TERMS.talkLabel)} on Instagram</a></p>
 </div>
 <!-- ============ /OFFERS ============ -->`;
 }
@@ -145,17 +144,14 @@ ${cards}
 <!-- ============ /TESTIMONIALS ============ -->`;
 }
 
-/** Compact offer list for the dark final CTA. */
+/** Compact plan list for the dark final CTA, with the two buttons under it. */
 export function offersMini() {
   const order = ["coaching", "training", "nutrition"].map((k) => OFFERS.find((o) => o.key === k));
   const rows = order
     .map(
-      (o) => `  <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 py-5 border-b border-white/15">
-    <div class="flex-1 text-left">
-      <p class="font-display font-extrabold text-white text-xl">${esc(o.name)}</p>
-      <p class="mt-1 text-[0.9rem] text-[#bdbdbd]">${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"} &middot; ${esc(TERMS.delivery.toLowerCase())}</p>
-    </div>
-    <a href="${esc(checkoutHref(o))}" class="btn ${o.key === "coaching" ? "btn-invert" : "border-white/60 text-white hover:bg-white hover:text-black"} sm:min-w-[13rem]" data-offer="${o.key}" data-checkout>${esc(o.cta)}</a>
+      (o) => `  <div class="flex items-baseline justify-between gap-4 py-4 border-b border-white/15">
+    <p class="font-display font-extrabold text-white text-lg md:text-xl">${esc(o.name)}</p>
+    <p class="text-[0.9rem] text-[#bdbdbd] whitespace-nowrap">${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}</p>
   </div>`,
     )
     .join("\n");
@@ -163,26 +159,11 @@ export function offersMini() {
 <div class="border-t border-white/15">
 ${rows}
 </div>
+<div class="mt-8 flex flex-col sm:flex-row gap-3">
+  ${bookLink("btn-invert sm:px-10")}
+  ${talkLink("border-white/60 text-white hover:bg-white hover:text-black")}
+</div>
 <!-- ============ /OFFERS_MINI ============ -->`;
-}
-
-/** Post-checkout actions on /welcome: the intake button and the upgrade offer. */
-export function welcomeActions() {
-  const coaching = OFFERS.find((o) => o.key === "coaching");
-  const intake = TERMS.intakeUrl
-    ? `<a href="${esc(TERMS.intakeUrl)}" class="btn btn-primary w-full sm:w-auto px-10" data-track="intake_open">Complete My Intake</a>`
-    : `<p class="text-[0.95rem] leading-[1.7] text-ink font-semibold">Watch your email. Elijah will send your intake form and your Everfit invite to the email you used at checkout.</p>`;
-  return `<!-- ============ WELCOME_ACTIONS ============ -->
-<div class="mt-8">
-  ${intake}
-</div>
-<div data-for="blueprint" class="hidden mt-12 bg-canvas border border-line rounded-md p-7">
-  <p class="eyebrow text-stone">Want Elijah in your corner?</p>
-  <p class="mt-3 font-display font-extrabold display-tight text-black text-2xl">Your $150 counts toward coaching.</p>
-  <p class="mt-3 text-[0.95rem] leading-[1.7] text-graphite">Upgrade to ${esc(coaching.name)} within 30 days and the $150 you just paid counts toward it. You get sessions with Elijah, follow-ups, and a plan that is adjusted as you progress.</p>
-  <a href="${esc(checkoutHref(coaching))}" class="btn btn-secondary mt-6" data-offer="coaching" data-checkout>Upgrade to Coaching</a>
-</div>
-<!-- ============ /WELCOME_ACTIONS ============ -->`;
 }
 
 /** Service + OfferCatalog JSON-LD for /plans, with prices from OFFERS. */
@@ -230,7 +211,6 @@ ${JSON.stringify(data, null, 2)}
 
 export const BLOCKS = {
   OFFER_SCHEMA: offerSchema,
-  WELCOME_ACTIONS: welcomeActions,
   OFFERS_MINI: offersMini,
   TESTIMONIALS: testimonialsBlock,
   OFFERS: offerCards,

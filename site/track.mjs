@@ -1,6 +1,6 @@
 // Generates assets/track.js from TRACKING and OFFERS in facts.mjs.
 // Loads Meta Pixel / GA4 only when an ID is set, and sends the same events to
-// Vercel Analytics. No personal data is ever sent: only the offer key and price.
+// Vercel Analytics. No personal data is ever sent: only which button and plan.
 
 import { TRACKING, OFFERS } from "./facts.mjs";
 
@@ -27,7 +27,8 @@ export function trackJs() {
     window.gtag("config", CFG.ga4Id);
   }
 
-  var META = { select_offer: "ViewContent", begin_checkout: "InitiateCheckout", purchase: "Purchase", instagram_dm: "Contact" };
+  // book_call = clicked "Book a Free Call"; talk_now = clicked "Talk to Elijah Now".
+  var META = { book_call: "Schedule", talk_now: "Contact" };
 
   function bnlTrack(name, offerKey) {
     var data = {};
@@ -42,11 +43,9 @@ export function trackJs() {
   window.bnlTrack = bnlTrack;
 
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("[data-checkout], [data-track], [data-select-offer]");
+    var a = e.target.closest && e.target.closest("[data-cta], [data-track]");
     if (!a) return;
-    if (a.hasAttribute("data-checkout")) bnlTrack("begin_checkout", a.getAttribute("data-offer"));
-    else if (a.hasAttribute("data-select-offer")) bnlTrack("select_offer", a.getAttribute("data-select-offer"));
-    else bnlTrack(a.getAttribute("data-track"));
+    bnlTrack(a.getAttribute("data-cta") || a.getAttribute("data-track"), a.getAttribute("data-offer"));
   });
 })();
 `;

@@ -2,7 +2,7 @@
 // from here: scripts/build.mjs writes them into the hand-written pages and
 // uses them for generated ones, so the nav cannot drift between pages.
 
-import { BRAND, SOCIALS } from "./facts.mjs";
+import { BRAND, SOCIALS, TERMS } from "./facts.mjs";
 
 export const NAV = [
   { href: "/plans", label: "Plans & Pricing" },
@@ -23,12 +23,13 @@ export const FOOTER_NAV = [
   { href: "/policies", label: "Policies" },
 ];
 
-// Every page sells from /plans. The assessment landing page sends its own CTA
-// straight into the tool.
-export const CTA_DEFAULT = { href: "/plans#offers", label: "Choose My Plan" };
+// Every page's header and footer button books a free call with Elijah. The
+// assessment landing page sends its own CTA straight into the tool.
+export const CTA_DEFAULT = { href: TERMS.bookingUrl, label: TERMS.bookLabel };
 export const CTA_START = { href: "/assessment-start", label: "Start My Free Assessment" };
 
 const current = (href, active) => (href === active ? ' aria-current="page"' : "");
+const extAttrs = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener" data-cta="book_call"' : "");
 
 export function header({ active = "", cta = CTA_DEFAULT } = {}) {
   const desktop = NAV.map((n) => `      <a class="navlink" href="${n.href}"${current(n.href, active)}>${n.label}</a>`).join("\n");
@@ -47,7 +48,7 @@ export function header({ active = "", cta = CTA_DEFAULT } = {}) {
 ${desktop}
     </nav>
     <div class="hidden lg:block">
-      <a href="${cta.href}" class="btn btn-primary !py-2.5 !px-5 text-sm">${cta.label}</a>
+      <a href="${cta.href}" class="btn btn-primary !py-2.5 !px-5 text-sm"${extAttrs(cta.href)}>${cta.label}</a>
     </div>
     <button id="menu-btn" class="lg:hidden p-2 -mr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-black" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <svg id="icon-open" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
@@ -61,7 +62,7 @@ ${desktop}
   <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white">
     <nav class="px-5 py-4 flex flex-col gap-1" aria-label="Mobile">
 ${mobile}
-      <a href="${cta.href}" class="btn btn-primary mt-3 w-full">${cta.label}</a>
+      <a href="${cta.href}" class="btn btn-primary mt-3 w-full"${extAttrs(cta.href)}>${cta.label}</a>
     </nav>
   </div>
 </header>`;
@@ -93,7 +94,7 @@ export function footer({ active = "", cta = CTA_DEFAULT } = {}) {
 ${links}
       </nav>
       <div class="lg:col-span-3">
-        <a href="${cta.href}" class="btn btn-primary w-full lg:w-auto">${cta.label}</a>
+        <a href="${cta.href}" class="btn btn-primary w-full lg:w-auto"${extAttrs(cta.href)}>${cta.label}</a>
       </div>
     </div>
 

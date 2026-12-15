@@ -24,7 +24,7 @@ const indexable = pages.filter((p) => !/name="robots" content="[^"]*noindex/.tes
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ");
 
 // Funnel utility pages keep their own stripped-down header and footer.
-const UTILITY_PAGES = new Set(["404.html", "assessment-start.html", "seven-day-plan.html", "start.html", "welcome.html"]);
+const UTILITY_PAGES = new Set(["404.html", "assessment-start.html", "seven-day-plan.html", "start.html"]);
 
 const results = [];
 function check(name, fn) {
@@ -203,7 +203,7 @@ check("Sitemap entries exist and cover every indexable page", (fail) => {
 // ---- 9. Shared chrome has not drifted ---------------------------------------------------------
 
 check("Header and footer match site/chrome.mjs (build is current)", (fail) => {
-  const norm = (s) => s.replace(/ aria-current="page"/g, "").replace(/href="\/assessment-start"[^>]*>Start My Free Assessment/g, "CTA").replace(/href="\/plans#offers"([^>]*)>Choose My Plan/g, "CTA");
+  const norm = (s) => s.replace(/ aria-current="page"/g, "").replace(/href="\/assessment-start"[^>]*>Start My Free Assessment/g, "CTA").replace(/href="https:\/\/calendar\.app\.google\/[^"]*"([^>]*)>Book a Free Call/g, "CTA");
   const h = norm(header()), f = norm(footer());
   for (const p of pages) {
     const ph = html[p].match(/<!-- ============ HEADER ============ -->[\s\S]*?<\/header>/)?.[0];

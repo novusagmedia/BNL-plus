@@ -50,7 +50,7 @@ for (const f of fs.readdirSync(path.join(root, "guides"))) {
 // ---- Shared chrome on hand-written pages -------------------------------------------
 
 // Full-layout pages. The funnel utility pages (404, assessment-start,
-// seven-day-plan, welcome) and the /start landing page use a deliberately
+// seven-day-plan) and the /start landing page use a deliberately
 // stripped header and are left alone.
 const CHROME_PAGES = {
   "index.html": { active: "/" },
@@ -66,7 +66,7 @@ const CHROME_PAGES = {
 
 // Every page that sells carries the same generated blocks, so a price or
 // bullet changes in site/facts.mjs and nowhere else.
-for (const file of ["index.html", "plans.html", "start.html", "welcome.html"]) {
+for (const file of ["index.html", "plans.html", "start.html"]) {
   let html = fs.readFileSync(path.join(root, file), "utf8");
   for (const [name, render] of Object.entries(BLOCKS)) {
     // A section-label comment that reuses a marker name would swallow real
@@ -159,7 +159,7 @@ ${END}`;
 write("llms.txt", llms.replace(new RegExp(`${START}[\\s\\S]*?${END}`), section));
 
 // ---- Compiled CSS for the landing pages ------------------------------------------
-// /start and /welcome load a small precompiled stylesheet instead of the Tailwind
+// /start loads a small precompiled stylesheet instead of the Tailwind
 // CDN script, so phones on Instagram traffic get a fast first paint.
 try {
   execFileSync("npx", ["tailwindcss", "-c", "tailwind.landing.config.cjs", "-i", "site/landing.css", "-o", "assets/landing.css", "--minify"], { cwd: root, stdio: "pipe" });

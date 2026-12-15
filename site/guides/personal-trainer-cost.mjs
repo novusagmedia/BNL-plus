@@ -61,7 +61,7 @@ export default {
       list: OFFERS.map((o) => `**${o.name}: ${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}.** ${o.bestFor}`),
       link: { href: "/plans", label: "Compare the plans in detail" },
     }],
-    ["p", "There is no application. You choose a plan, check out, fill out a short intake, and your plan is ready within 7 days."],
+    ["p", "There is no application. You book a free call or message Elijah, choose your plan, fill out a short intake, and your plan is ready within 7 days."],
 
     ["h2", "How to decide what to spend"],
     ["list", [
@@ -76,7 +76,7 @@ export default {
       ["How much does a personal trainer cost per session?", "Most in-person sessions cost $40 to $100, and the national average is about $55 an hour. Experienced trainers, big cities, and private studios sit at the top of that range."],
       ["How much does a personal trainer cost per month?", `Commonly $300 to $1,000 or more, depending on how many sessions you book. At the $${AVG} average, three sessions a week comes to about ${perWeeks(3, 4)} every four weeks.`],
       ["Is online personal training cheaper than in-person training?", "It often costs less per month, because you aren't paying for a trainer's hours. It is a different service, though: you get a program and remote feedback instead of live supervision. Which one is better value depends on what you need help with."],
-      ["How much does BNL Plus cost?", `${OFFERS.map((o) => `${o.name} is ${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}`).join(", ").replace(/, ([^,]*)$/, ", and $1")}. There is no application; you choose a plan and check out.`],
+      ["How much does BNL Plus cost?", `${OFFERS.map((o) => `${o.name} is ${usd(o.price)} ${o.billing === "month" ? "a month" : "one-time"}`).join(", ").replace(/, ([^,]*)$/, ", and $1")}. There is no application; you book a free call or message Elijah to get started.`],
     ]],
   ],
 

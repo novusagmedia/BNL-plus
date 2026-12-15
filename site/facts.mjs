@@ -56,9 +56,6 @@ export const OFFERS = [
       "Your plan adjusted as you progress",
     ],
     notIncluded: [],
-    cta: "Start Coaching",
-    // CONFIRM: Square subscription link, $300/month. Empty = button emails Elijah instead.
-    checkoutUrl: "",
   },
   {
     key: "training",
@@ -76,8 +73,6 @@ export const OFFERS = [
       "One free revision in your first 14 days",
     ],
     notIncluded: ["No check-ins, follow-ups, or coaching"],
-    cta: "Get My Training Plan",
-    checkoutUrl: "", // CONFIRM: Square link, $150 one-time
   },
   {
     key: "nutrition",
@@ -95,8 +90,6 @@ export const OFFERS = [
       "One free revision in your first 14 days",
     ],
     notIncluded: ["No check-ins, follow-ups, or coaching"],
-    cta: "Get My Meal Plan",
-    checkoutUrl: "", // CONFIRM: Square link, $150 one-time
   },
 ];
 
@@ -116,10 +109,14 @@ export const TERMS = {
     body: "Complete your check-ins and follow your plan for your first 30 days. If you do not feel more confident and in control of your routine, Elijah coaches you the next month free.",
   },
   upgradeCredit: "Bought a Blueprint? Your $150 counts toward coaching if you upgrade within 30 days.",
-  // CONFIRM: link to the intake (Everfit onboarding form or a form link). Empty =
-  // the welcome page tells buyers Elijah will email it.
-  intakeUrl: "",
-  instagramDm: "Not sure which one fits? DM Elijah \u201cPLAN\u201d on Instagram.",
+  // How people start: no online checkout. Every button books a free call or
+  // opens an Instagram DM with Elijah.
+  // CONFIRM: the booking page is Elijah's Google Calendar appointment schedule
+  // (still titled "Body Rebuild Fit Call" in Google Calendar; rename it there).
+  bookingUrl: "https://calendar.app.google/YZPhRD3JFNAwvSQr5",
+  bookLabel: "Book a Free Call",
+  talkUrl: "https://ig.me/m/22jusslijah", // opens an Instagram DM with @22jusslijah
+  talkLabel: "Talk to Elijah Now",
 };
 
 // Rows of the comparison table, in offer order: coaching, training, nutrition.
