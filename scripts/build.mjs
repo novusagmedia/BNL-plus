@@ -69,6 +69,10 @@ const CHROME_PAGES = {
 for (const file of ["index.html", "plans.html", "start.html", "welcome.html"]) {
   let html = fs.readFileSync(path.join(root, file), "utf8");
   for (const [name, render] of Object.entries(BLOCKS)) {
+    // A section-label comment that reuses a marker name would swallow real
+    // markup, so every marker must appear at most once per page.
+    const opens = html.split(`<!-- ============ ${name} ============ -->`).length - 1;
+    if (opens > 1) throw new Error(`${file}: "${name}" marker appears ${opens} times; rename the extra comment`);
     const re = new RegExp(`<!-- ============ ${name} ============ -->[\\s\\S]*?<!-- ============ /${name} ============ -->`, "g");
     html = html.replace(re, () => render());
   }
