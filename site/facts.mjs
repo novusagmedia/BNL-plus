@@ -50,7 +50,7 @@ export const OFFERS = [
     bestFor: "You want someone checking in, adjusting your plan, and keeping you on track.",
     includes: [
       "Custom workout plan, built in Everfit",
-      "Meal recommendations for your goal", // CONFIRM: or the full Nutrition Blueprint (ACQ recommends it)
+      "Custom meal plan for your calories and macros",
       "A 1:1 session with Elijah once or twice a month",
       "Follow-ups and accountability between sessions",
       "Your plan adjusted as you progress",
@@ -102,11 +102,11 @@ export const TERMS = {
     title: "14-Day Fits-My-Life Guarantee",
     body: "If your Blueprint does not fit your schedule or your food in the first 14 days, Elijah revises it once, free.",
   },
-  // CONFIRM: ACQ's suggested coaching guarantee. Set live: false to hide it everywhere.
-  coachingGuarantee: {
-    live: true,
-    title: "30-Day Coaching Guarantee",
-    body: "Complete your check-ins and follow your plan for your first 30 days. If you do not feel more confident and in control of your routine, Elijah coaches you the next month free.",
+  // Not a guarantee (Elijah decided against one for coaching): what coaching
+  // does when a plan stops fitting.
+  coachingAdjusts: {
+    title: "Coaching Keeps Adjusting",
+    body: "With 1:1 Coaching there is nothing to wait out. Elijah adjusts your workout and meal plan as you progress, so it keeps fitting your life.",
   },
   upgradeCredit: "Bought a Blueprint? Your $150 counts toward coaching if you upgrade within 30 days.",
   // How people start: no online checkout. Every button books a free call or
@@ -124,13 +124,13 @@ export const TERMS = {
 export const COMPARE = [
   ["Price", "$300 a month", "$150 one-time", "$150 one-time"],
   ["Custom workout plan", true, true, false],
-  ["Custom meal plan", "Meal recom\u00ADmendations", false, true],
+  ["Custom meal plan", true, false, true],
   ["1:1 sessions with Elijah", "1\u20132 a month", false, false],
   ["Follow-ups and accountability", true, false, false],
   ["Plan adjusted as you progress", true, false, false],
   ["Delivered in Everfit", true, true, true],
   ["Ready within 7 days", true, true, true],
-  ["Guarantee", "30-day coaching guarantee", "14-day free revision", "14-day free revision"],
+  ["If the plan does not fit", "Adjusted as you go", "Free revision in 14 days", "Free revision in 14 days"],
 ];
 
 // Real client testimonials ONLY, each with written permission (a saved "YES" text

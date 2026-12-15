@@ -39,8 +39,9 @@ test("the page shows every element §16.4 requires", () => {
   assert.match(html, /Schedule Control/, "biggest constraint");
   assert.match(html, /BNL 1:1 Coaching/, "recommended plan");
   assert.match(html, /\$300\/month/, "current price");
-  assert.match(html, /See My Recommended Plan/, "primary CTA");
-  assert.match(html, /href="\/plans#offer-coaching"/, "CTA points at the recommended plan");
+  assert.match(html, /Email My Result to Elijah/, "primary CTA");
+  assert.match(html, /href="mailto:info@bnlch\.com\?subject=/, "CTA emails the result to Elijah");
+  assert.match(html, /Recommended%20plan%3A%20BNL%201%3A1%20Coaching/, "email body carries the recommendation");
   assert.match(html, /Download My Seven-Day Restart Plan/, "secondary CTA");
 });
 
@@ -66,13 +67,13 @@ test("the visitor's first name is greeted", () => {
 test("ROUTE-001: an under-18 result keeps the plan but loses the paid CTA", () => {
   const html = renderResult(submissionFor({ context: { ageRange: "Under 18" } }));
 
-  assert.ok(!html.includes("See My Recommended Plan"), "paid CTA must be removed");
+  assert.ok(!html.includes("Email My Result to Elijah"), "sales CTA must be removed");
   assert.match(html, /Download My Seven-Day Restart Plan/, "the plan is still delivered");
   assert.match(html, /adults 18 and older/);
 });
 
-test("an adult result keeps the plan CTA", () => {
-  assert.match(renderResult(submissionFor()), /See My Recommended Plan/);
+test("an adult result keeps the email-Elijah CTA", () => {
+  assert.match(renderResult(submissionFor()), /Email My Result to Elijah/);
 });
 
 test("ROUTE-002: a pain concern shows the caution language and no clearance claim", () => {
@@ -95,7 +96,7 @@ test("a self-directed result points at a Blueprint, not coaching", () => {
   const html = renderResult(submissionFor({ answers: new Array(18).fill(3) }));
   assert.match(html, /Custom Training Blueprint/);
   assert.match(html, /\$150 one-time/);
-  assert.match(html, /href="\/plans#offer-training"/);
+  assert.match(html, /Recommended%20plan%3A%20Custom%20Training%20Blueprint/);
 });
 
 test("a result saved under a retired tier shows today's plan and price", () => {

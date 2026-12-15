@@ -26,7 +26,7 @@ import {
   TIER_COPY,
   UNDER_18_COPY,
 } from "../_lib/result-copy.mjs";
-import { LEGACY_TIER_MAP, TIER_OFFER_KEY, TIER_PRICING } from "../_lib/constants.mjs";
+import { BOOKING_URL, LEGACY_TIER_MAP, RESULT_EMAIL, TIER_PRICING } from "../_lib/constants.mjs";
 
 const PLAN_URL = () => process.env.SEVEN_DAY_PLAN_URL || "/seven-day-plan";
 
@@ -139,6 +139,26 @@ function categoryBars(scores) {
     .join("\n");
 }
 
+/** A mailto: the visitor sends from their own inbox, prefilled with their result. */
+function resultMailto({ firstName, readiness, score, level, constraint, plan }) {
+  const subject = `My Restart Assessment result${firstName ? ` (${firstName})` : ""}`;
+  const body = [
+    "Hi Elijah,",
+    "",
+    "I just took the BNL Plus Restart Assessment. Here is my result:",
+    "",
+    `Result: ${readiness} (${score}/45)`,
+    `Likely training level: ${level}`,
+    `Biggest constraint: ${constraint}`,
+    `Recommended plan: ${plan}`,
+    "",
+    "I'd like to talk about getting started.",
+    "",
+    firstName || "",
+  ].join("\n");
+  return `mailto:${RESULT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function renderResult(submission) {
   const { results, scores, firstName } = submission;
 
@@ -152,10 +172,20 @@ function renderResult(submission) {
   const tier = TIER_COPY[tierKey];
   const priceLine = TIER_PRICING[tierKey].priceDisplay;
 
+  // No CRM: the visitor emails their own result to Elijah from their inbox.
+  const mailto = resultMailto({
+    firstName,
+    readiness: readiness.title,
+    score: scores.restartReadiness,
+    level: results.programDisplay || level.label,
+    constraint: constraint.label,
+    plan: `${tier.name} (${priceLine})`,
+  });
+
   // §3: under-18 keeps the result and the plan, loses only the paid CTA.
   const planCta = results.under18
     ? ""
-    : `<a href="/plans#offer-${TIER_OFFER_KEY[tierKey]}" class="btn btn-primary">See My Recommended Plan</a>`;
+    : `<a href="${esc(mailto)}" class="btn btn-primary" data-cta="email_result">Email My Result to Elijah</a>`;
 
   const cautionBlock = results.painCaution
     ? `<p class="mt-6 text-[0.85rem] leading-[1.7] text-stone border border-line rounded-md p-5 bg-white">${esc(CAUTION_COPY)}</p>`
@@ -211,7 +241,7 @@ function renderResult(submission) {
 
   <div class="mt-12 text-center">
     <h2 class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">Your assessment shows where you are now. A plan built for you takes it from here.</h2>
-    <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Every BNL Plus plan is built from your intake and ready in the Everfit app within 7 days.</p>
+    <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">${results.under18 ? "Every BNL Plus plan is built from your intake and ready in the Everfit app within 7 days." : `Send your result to Elijah and he will get back to you about the plan that fits. Or <a href="${esc(BOOKING_URL)}" target="_blank" rel="noopener" class="underline underline-offset-4">book a free call</a>.`}</p>
     <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
       ${planCta}
       <a href="${esc(PLAN_URL())}" class="btn btn-secondary">Download My Seven-Day Restart Plan</a>

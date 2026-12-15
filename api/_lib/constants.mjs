@@ -61,6 +61,12 @@ export const SUPPORT_TIERS = ["Coaching", "Training Blueprint", "Nutrition Bluep
 /** Results stored before the Dec 2026 offer change, re-rendered under today's plans. */
 export const LEGACY_TIER_MAP = { Essentials: "Training Blueprint", Private: "Coaching" };
 
+/** Where assessment takers send their result (no CRM since Dec 2026). */
+export const RESULT_EMAIL = process.env.RESULT_EMAIL || "info@bnlch.com";
+
+/** Elijah's booking page (matches TERMS.bookingUrl in site/facts.mjs). */
+export const BOOKING_URL = "https://calendar.app.google/YZPhRD3JFNAwvSQr5";
+
 /** Anchor on /plans for each recommendation. */
 export const TIER_OFFER_KEY = { Coaching: "coaching", "Training Blueprint": "training", "Nutrition Blueprint": "nutrition" };
 

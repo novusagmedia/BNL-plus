@@ -358,9 +358,9 @@
       <!-- CTA -->
       <div class="mt-12 text-center">
         <h2 class="font-display font-extrabold display-tight text-black text-2xl md:text-3xl">Your assessment shows where you are now. A plan built for you takes it from here.</h2>
-        <p class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Every BNL Plus plan is built from your intake and ready in the Everfit app within 7 days.</p>
+        <p id="r-cta-copy" class="mt-4 text-[0.95rem] leading-[1.7] text-graphite max-w-xl mx-auto">Send your result to Elijah and he will get back to you about the plan that fits. Or <a href="https://calendar.app.google/YZPhRD3JFNAwvSQr5" target="_blank" rel="noopener" class="underline underline-offset-4">book a free call</a>.</p>
         <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
-          <a id="r-cta-apply" href="/plans#offers" class="btn btn-primary">See My Recommended Plan</a>
+          <a id="r-cta-apply" href="mailto:info@bnlch.com" class="btn btn-primary">Email My Result to Elijah</a>
           <a href="/seven-day-plan" class="btn btn-secondary">Download My Seven-Day Restart Plan</a>
         </div>
         <p class="mt-4 text-[0.85rem] text-stone">Not ready yet? Begin with Day 1 today and use your results to guide the next seven days. <a href="/plans" class="underline underline-offset-4">See all plans</a>.</p>
@@ -505,7 +505,7 @@ const CONSTRAINT_COPY = {
 };
 
 const TIER_COPY = {
-  coaching: { name: "BNL 1:1 Coaching", sugg: "Your answers suggest that a plan alone may not be enough. Check-ins, follow-ups, and adjustments are likely to improve your follow-through.", desc: "1:1 Coaching includes a custom workout plan, meal recommendations, one or two 1:1 sessions with Elijah a month, follow-ups, and adjustments as you progress." },
+  coaching: { name: "BNL 1:1 Coaching", sugg: "Your answers suggest that a plan alone may not be enough. Check-ins, follow-ups, and adjustments are likely to improve your follow-through.", desc: "1:1 Coaching includes a custom workout plan and a custom meal plan, one or two 1:1 sessions with Elijah a month, follow-ups, and adjustments as you progress." },
   training: { name: "Custom Training Blueprint", sugg: "Your answers suggest that you can follow through on your own when the right plan is in front of you.", desc: "The Custom Training Blueprint is a workout plan built for your goal, level, schedule, and equipment. You follow it on your own, with no check-ins." },
   nutrition: { name: "Custom Nutrition Blueprint", sugg: "Your answers suggest that you can follow through on your own, and that nutrition is where a plan will help most.", desc: "The Custom Nutrition Blueprint is a meal plan built for your calories, macros, food preferences, and schedule. You follow it on your own, with no check-ins." },
 };
@@ -794,6 +794,8 @@ els.form.addEventListener("submit", async (e) => {
 });
 
 /* ============ result ============ */
+const CTA_COPY_HTML = document.getElementById("r-cta-copy").innerHTML;
+
 function renderResult(contact, r) {
   document.getElementById("r-greeting").textContent = `${contact.firstName}, your result is ready.`;
   document.getElementById("r-readiness-title").textContent = READINESS_COPY[r.readiness].title;
@@ -825,7 +827,25 @@ function renderResult(contact, r) {
   document.getElementById("r-tier-price").textContent = PRICES[tierKey].display;
   document.getElementById("r-tier-sugg").textContent = tier.sugg;
   document.getElementById("r-tier-desc").textContent = tier.desc;
-  document.getElementById("r-cta-apply").href = "/plans#offer-" + tierKey;
+  // No CRM: the visitor emails their own result to Elijah (same text as the
+  // server result page in api/restart-assessment/result.mjs).
+  const subject = "My Restart Assessment result" + (contact.firstName ? " (" + contact.firstName + ")" : "");
+  const body = [
+    "Hi Elijah,",
+    "",
+    "I just took the BNL Plus Restart Assessment. Here is my result:",
+    "",
+    "Result: " + READINESS_COPY[r.readiness].title + " (" + r.restartReadiness + "/45)",
+    "Likely training level: " + LEVEL_COPY[r.level].label,
+    "Biggest constraint: " + CONSSTRAINT_SAFE(r.constraint).label,
+    "Recommended plan: " + tier.name + " (" + PRICES[tierKey].display + ")",
+    "",
+    "I'd like to talk about getting started.",
+    "",
+    contact.firstName || "",
+  ].join("\n");
+  document.getElementById("r-cta-apply").href =
+    "mailto:info@bnlch.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
   const caution = document.getElementById("r-caution");
   if (r.flags.painConcern) {
@@ -837,13 +857,16 @@ function renderResult(contact, r) {
 
   const under18 = document.getElementById("r-under18");
   const applyBtn = document.getElementById("r-cta-apply");
+  const ctaCopy = document.getElementById("r-cta-copy");
   if (r.flags.under18) {
     under18.textContent = "BNL Plus plans are for adults 18 and older. Save your Seven-Day Plan and come back when you are 18.";
     under18.classList.remove("hidden");
     applyBtn.style.display = "none";
+    ctaCopy.textContent = "Every BNL Plus plan is built from your intake and ready in the Everfit app within 7 days.";
   } else {
     under18.classList.add("hidden");
     applyBtn.style.display = "";
+    ctaCopy.innerHTML = CTA_COPY_HTML;
   }
 
   setProgress(1);

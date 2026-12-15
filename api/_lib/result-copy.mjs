@@ -73,7 +73,7 @@ export const TIER_COPY = {
   Coaching: {
     name: "BNL 1:1 Coaching",
     sugg: "Your answers suggest that a plan alone may not be enough. Check-ins, follow-ups, and adjustments are likely to improve your follow-through.",
-    desc: "1:1 Coaching includes a custom workout plan, meal recommendations, one or two 1:1 sessions with Elijah a month, follow-ups, and adjustments as you progress.",
+    desc: "1:1 Coaching includes a custom workout plan and a custom meal plan, one or two 1:1 sessions with Elijah a month, follow-ups, and adjustments as you progress.",
   },
   "Training Blueprint": {
     name: "Custom Training Blueprint",

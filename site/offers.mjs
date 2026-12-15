@@ -75,7 +75,7 @@ const cell = (v) => {
 export function compareTable() {
   const cols = ["coaching", "training", "nutrition"].map((k) => OFFERS.find((o) => o.key === k));
   const rows = COMPARE.map((r) => {
-    const vals = r.slice(1).map((v, i) => (r[0] === "Guarantee" && i === 0 && !TERMS.coachingGuarantee.live ? false : v));
+    const vals = r.slice(1);
     return `      <tr class="border-b border-line">
         <th scope="row" class="sticky left-0 bg-white text-left font-medium text-ink py-3 pr-2 md:pr-4 text-[0.8rem] md:text-[0.88rem] leading-snug w-[34%] md:w-auto">${esc(r[0])}</th>
 ${vals.map((v, i) => `        <td class="py-3 px-1.5 md:px-3 text-center text-[0.78rem] md:text-[0.88rem] leading-snug${i === 0 ? " bg-canvas" : ""}">${cell(v)}</td>`).join("\n")}
@@ -99,14 +99,15 @@ ${rows}
 }
 
 export function guaranteeBlock() {
-  const items = [TERMS.blueprintGuarantee, ...(TERMS.coachingGuarantee.live ? [TERMS.coachingGuarantee] : [])];
+  const items = [TERMS.blueprintGuarantee, TERMS.coachingAdjusts];
+  const adjust = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20.5" stroke="#000" stroke-width="1.5"/><path d="M29.5 17.5A8.5 8.5 0 0 0 14 19M14.5 26.5A8.5 8.5 0 0 0 30 25" stroke="#000" stroke-width="2" stroke-linecap="round"/><path d="M29.8 12.8v4.9h-4.9M14.2 31.2v-4.9h4.9" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const seal = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20.5" stroke="#000" stroke-width="1.5"/><circle cx="22" cy="22" r="15.5" stroke="#000" stroke-width="1" stroke-dasharray="2 3"/><path d="M15.5 22.5l4.2 4.2 8.8-9.4" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<!-- ============ GUARANTEE ============ -->
 <div class="grid ${items.length > 1 ? "md:grid-cols-2" : ""} gap-5">
 ${items
   .map(
-    (g) => `  <div class="bg-white border border-line rounded-md p-7 flex gap-5 items-start">
-    <div class="shrink-0">${seal}</div>
+    (g, i) => `  <div class="bg-white border border-line rounded-md p-7 flex gap-5 items-start">
+    <div class="shrink-0">${i === 0 ? seal : adjust}</div>
     <div>
       <h3 class="font-display font-extrabold text-black text-xl">${esc(g.title)}</h3>
       <p class="mt-2 text-[0.95rem] leading-[1.65] text-graphite">${esc(g.body)}</p>
